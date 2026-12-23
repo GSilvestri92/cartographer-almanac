@@ -14,7 +14,7 @@ Stato: versione 0.1.0 installata su server e client. Resta da provare la skill i
 ## Struttura
 
 - `plugin/`: solo ciò che Cartographer installa, con `cartographer-plugin.yaml` alla sua radice. Ogni file qui dentro entra nel digest e obbliga a riapprovare il plugin.
-- `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`: fuori dal digest.
+- `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`: fuori dal digest. `docs/assets/demo.svg` è la demo animata del README.
 - `.claude/skills/`: skill di terzi, fissate da `skills-lock.json`. Non modificarle a mano.
 
 ## Comandi
@@ -32,6 +32,6 @@ Lanciala dopo ogni modifica a `plugin/`. È offline e non installa nulla.
 - Dichiara nel manifest il minimo dei permessi.
 - Mai chiavi o token nei file o nei `settings`: solo variabili d'ambiente.
 - Fine riga LF: il digest dipende dai byte.
-- Documentazione in italiano; manifest, codice e descrizioni dei tool in inglese.
+- `README.md` in inglese, il resto della documentazione in italiano; manifest, codice e skill in inglese.
 - Niente script: il lato server contiene solo dati (`presets/`), il lato client solo la skill.
 - La skill cerca sempre un concept esistente prima di crearne uno.

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="t d">
+<title id="t">How Almanac works</title>
+<desc id="d">You ask your agent to save the concept of rate limiting. It finds no page under any name, so it writes one. Later you ask in Italian to save limitazione di frequenza with a new detail. The agent finds the same page through its other names and updates it, so there is still one page.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:#25313c}
+.w{font-size:12.5px;fill:#64748b}.h{font-size:20px;font-weight:700}.b{font-weight:700}.s{font-size:13.5px}
+.c{fill:#fff;stroke:#cfdae3;stroke-width:1.5}.l{fill:#e3eaf0}.on{fill:#fff}.g{fill:#15803d}
+.u{fill:#1f3a5f}.r{fill:#eef4f8;stroke:#c4d6e3}.p{fill:#f1f5f9;stroke:#cfdae3}.hit{fill:#fde68a;stroke:#d9a514}
+.k{fill:none;stroke:#c2760c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* The unanimated state is the finished story, for viewers that ask for reduced motion. */
+#none{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+#q1,#look,#none,#a1,#page,#r1,#q2,#hit,#found,#a2,#upd,#r2,#one{animation:18s linear infinite both}
+#q1{animation-name:q1}#a1{animation-name:a1}#look{animation-name:look}#none{animation-name:np}#page{animation-name:page}#r1{animation-name:r1}
+#q2{animation-name:q2}#hit,#found{animation-name:hit}#a2{animation-name:a2}#upd{animation-name:upd}#r2{animation-name:r2}#one{animation-name:one}
+}
+@keyframes q1{0%,2%{opacity:0}5%,97%{opacity:1}100%{opacity:0}}
+@keyframes look{0%,10%{opacity:0}13%,97%{opacity:1}100%{opacity:0}}
+@keyframes np{0%,18%{opacity:0}21%,45%{opacity:1}48%,100%{opacity:0}}
+@keyframes a1{0%,25%{opacity:0}28%,97%{opacity:1}100%{opacity:0}}
+@keyframes page{0%,28%{opacity:0}32%,97%{opacity:1}100%{opacity:0}}
+@keyframes r1{0%,33%{opacity:0}36%,97%{opacity:1}100%{opacity:0}}
+@keyframes q2{0%,46%{opacity:0}49%,97%{opacity:1}100%{opacity:0}}
+@keyframes hit{0%,56%{opacity:0}59%,97%{opacity:1}100%{opacity:0}}
+@keyframes a2{0%,63%{opacity:0}66%,97%{opacity:1}100%{opacity:0}}
+@keyframes upd{0%,66%{opacity:0}70%,97%{opacity:1}100%{opacity:0}}
+@keyframes r2{0%,71%{opacity:0}74%,97%{opacity:1}100%{opacity:0}}
+@keyframes one{0%,76%{opacity:0}80%,97%{opacity:1}100%{opacity:0}}
+</style>
+<rect width="1000" height="520" rx="16" fill="#eef3f6"/>
+
+<!-- 1: the conversation -->
+<circle cx="41" cy="42" r="13" fill="#1f3a5f"/><text x="41" y="47" text-anchor="middle" class="on b">1</text>
+<text x="63" y="48" class="b">You ask your agent</text>
+<rect x="28" y="70" width="300" height="356" rx="10" class="c"/>
+<g id="q1"><rect x="64" y="90" width="248" height="58" rx="12" class="u"/><text x="80" y="114" class="on">Save this concept:</text><text x="80" y="135" class="on b">rate limiting</text></g>
+<g id="r1"><rect x="44" y="162" width="236" height="58" rx="12" class="r"/><text x="60" y="186">Saved. Next review</text><text x="60" y="207">in 12 months.</text></g>
+<g id="q2"><text x="312" y="247" text-anchor="end" class="w">a month later, in Italian</text><rect x="64" y="256" width="248" height="78" rx="12" class="u"/><text x="80" y="280" class="on">Salva il concetto di</text><text x="80" y="301" class="on b">limitazione di frequenza</text><text x="80" y="322" class="on">e aggiungi il token bucket</text></g>
+<g id="r2"><rect x="44" y="348" width="236" height="58" rx="12" class="r"/><text x="60" y="372">You already have it.</text><text x="60" y="393">I updated the same page.</text></g>
+
+<!-- 2: the search -->
+<g id="look">
+<path class="k" d="M338 248h32m-9-8 9 8-9 8"/>
+<circle cx="393" cy="42" r="13" fill="#c2760c"/><text x="393" y="47" text-anchor="middle" class="on b">2</text>
+<text x="415" y="48" class="b">It looks first</text>
+<rect x="380" y="70" width="240" height="356" rx="10" class="c"/>
+<circle cx="405" cy="100" r="7" fill="none" stroke="#64748b" stroke-width="2.5"/><path d="M410 105l6 6" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="424" y="106" class="s">Every name it goes by</text>
+<rect x="398" y="128" width="112" height="32" rx="16" class="p"/><text x="454" y="149" text-anchor="middle" class="s">rate limiting</text>
+<rect x="398" y="170" width="190" height="32" rx="16" class="p"/><text x="493" y="191" text-anchor="middle" class="s">limitazione di frequenza</text>
+<rect x="520" y="128" width="50" height="32" rx="16" class="p"/><text x="545" y="149" text-anchor="middle" class="s">RL</text>
+</g>
+<g id="hit"><rect x="398" y="170" width="190" height="32" rx="16" class="hit"/><text x="493" y="191" text-anchor="middle" class="s b">limitazione di frequenza</text></g>
+<g id="none"><rect x="398" y="246" width="204" height="70" rx="10" class="p"/><text x="500" y="276" text-anchor="middle" class="b">No page yet</text><text x="500" y="299" text-anchor="middle" class="w">so it writes a new one</text></g>
+<g id="found"><rect x="398" y="246" width="204" height="70" rx="10" fill="#dcf3e4" stroke="#93cfa8"/><text x="500" y="276" text-anchor="middle" class="b g">Same concept, found</text><text x="500" y="299" text-anchor="middle" class="w">so it updates that page</text></g>
+
+<!-- 3: the page -->
+<g id="a1"><path class="k" d="M630 248h32m-9-8 9 8-9 8"/></g>
+<circle cx="685" cy="42" r="13" fill="#15803d"/><text x="685" y="47" text-anchor="middle" class="on b">3</text>
+<text x="707" y="48" class="b">Your knowledge base</text>
+<rect x="672" y="70" width="300" height="356" rx="10" fill="#f8fafc" stroke="#cfdae3" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="688" y="96" class="w">Map · Data architecture</text>
+<g id="page">
+<rect x="686" y="110" width="272" height="300" rx="8" class="c"/>
+<rect x="702" y="124" width="68" height="22" rx="11" fill="#dbe8f4"/><text x="736" y="139" text-anchor="middle" class="w b" style="fill:#1f3a5f">Concept</text>
+<text x="702" y="174" class="h">Rate limiting</text>
+<text x="702" y="195" class="w">also: limitazione di frequenza, RL</text>
+<text x="702" y="225" class="s b">In breve</text><rect x="702" y="235" width="236" height="8" rx="4" class="l"/><rect x="702" y="250" width="170" height="8" rx="4" class="l"/>
+<text x="702" y="283" class="s b">Perché conta</text><rect x="702" y="293" width="210" height="8" rx="4" class="l"/>
+<path d="M702 360h240" stroke="#e3eaf0" stroke-width="1.5"/>
+<text x="702" y="381" class="w">Sources: 1 web page</text><text x="702" y="399" class="w">Review after: 2027-12-23</text>
+</g>
+<g id="upd"><rect x="696" y="314" width="252" height="32" rx="6" fill="#dcf3e4"/><text x="706" y="335" class="s"><tspan class="b g">+</tspan> Token bucket: allows short bursts</text></g>
+
+<g id="one"><path d="M352 470l8 8 14-17" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="386" y="477" class="h g">Two names, one page</text></g>
+</svg>
