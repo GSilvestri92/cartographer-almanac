@@ -1,6 +1,6 @@
 # Almanac specification
 
-Source: [requirements proposal](https://claude.ai/artifact/9ByRPAXPsr88goqcyyA1bZ#0c2df610-74ea) (in Italian), read on 2026-12-23. Parts marked **Verified** come from a check made the same day against the documentation of Cartographer 0.33.0, the version installed at the time.
+Parts marked **Verified** were checked against the documentation of Cartographer 0.33.0, or tested on the version they name.
 
 Almanac adds to the KB a place for what you study and a procedure for filing it. The engine already requires a `type` on every page, and ADRs are already `type: Decision`: what is missing is a convention for general concepts. A nautical almanac collects values already worked out, to be looked up without redoing the math.
 
@@ -79,7 +79,7 @@ Cartographer 0.33.0 has no rules about the language of the content. Sections bel
 
 ## Where a page goes
 
-A page belongs in a thematic Map if it would still be true and useful without the project it came from; otherwise it belongs in the project's Map ([ADR 0002](adr/0002-thematic-or-project-map.md)). For example, "Rate limiting" is thematic, while `wedding/decision-locmem-throttle` stays in `wedding` and links to it.
+A page belongs in a thematic Map if it would still be true and useful without the project it came from; otherwise it belongs in the project's Map ([ADR 0002](adr/0002-thematic-or-project-map.md)). For example, "Rate limiting" is thematic, while the decision to use it in a project stays in that project's Map and links to it.
 
 - **Two Maps fit**: the page goes where the user would look first, and the other Map's overview links to it. Never two copies.
 - **No Map fits**: the skill proposes creating one from the preset and waits for consent. Never a "miscellaneous" Map.
@@ -133,7 +133,7 @@ The two skills stay separate and neither calls the other. `cartographer-kb-inges
 - A plugin cannot give a skill the name of one bundled with Cartographer.
 - A Map with `concept_types` reports every type that is not listed, `Contradiction` included.
 - If a Map declares templates, every page in it must follow one. Sections the template does not name are reported, unless it sets `x-template.open_sections: true`.
-- A page with no incoming and no outgoing links is refused, and the Map's index does not count. The documentation asks for an incoming link, but in the test of 2026-12-23 an outgoing one was enough. The only page of a Map is exempt.
+- A page with no incoming and no outgoing links is refused, and the Map's index does not count. The documentation asks for an incoming link, but in a test an outgoing one was enough. The only page of a Map is exempt.
 - The same line on several pages is reported as `repeated_fact`.
 - `source_register` writes to a journal, `sources` by default, and does not create it.
 - A section alias is not kept: on write, the server renames the heading to the main one. Tested on 0.33.1.
@@ -163,7 +163,7 @@ plugins:
 After installation, once per KB:
 
 1. Create the `sources` journal, if it is missing.
-2. Apply the preset of the chosen language to create the first thematic Map. In the author's KB this was `data-architecture`; `martech` will be created with its first concept.
+2. Apply the preset of the chosen language to create the first thematic Map.
 3. Write the Map's overview.
 
 ## Acceptance criteria
@@ -178,19 +178,14 @@ After installation, once per KB:
 
 ## Status
 
-Version 0.2.1 is in `plugin/`: it corrects the skill and leaves the presets as they were in 0.2.0, which added English Maps. It is the first tagged release, and has been on the author's server since 2026-12-23, with Cartographer 0.33.1. Moving from 0.1.0 needs no change to a KB made with 0.1.0: its templates are identical to those of `knowledge-it`. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
+The last version that passed each criterion. The skill's behavior was tried with Claude Code only, everything else on temporary KBs.
 
-Tested on temporary servers, calling the tools in the order the skill prescribes:
+| Criterion | Passed by | On Cartographer |
+|---|---|---|
+| 1 | 0.2.1 | 0.33.1 |
+| 2, 3, 4 | 0.1.0 | Not recorded |
+| 5 | To be tested. The platform does report a past date | |
+| 6 | 0.2.0 | 0.33.1 |
+| 7 | To be tested. An Italian Map does refuse an English template | |
 
-- **Passed by 0.1.0**, on Meridian 0.33.0: criteria 1 and 6.
-- **Passed by 0.2.0**, on Meridian 0.33.1: criteria 1 and 6, with an Italian and an English Map in the same KB. Each kept its own headings, and the Italian Map refused an English template.
-- **Passed by 0.2.1**, on Meridian 0.33.1: criterion 1, a concept whose only alias is its title, closing an open question, and citing a source that is still `pending`.
-
-Version 0.1.0 of the skill was then used in real sessions with Claude Code, on the real KB:
-
-- **Passed**: criteria 2, 3 and 4. "Rate limiting", asked for again as "limitazione di frequenza", stayed one page, with the Italian name added to `aliases`. "Throttling" got its own page, linked to the first in both directions.
-- **To be tested**: the 0.2.1 skill in a real session, criterion 7 included, and criterion 5. The platform side is verified: a past date is reported. Other agents are still to be tested too.
-
-## Open questions
-
-None.
+Also to be tested: the skill since 0.2.0 in a real session, and other agents.
