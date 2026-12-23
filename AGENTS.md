@@ -1,8 +1,8 @@
 # cartographer-almanac
 
-Plugin Cartographer che dà una struttura ai concetti studiati, fuori dai progetti: un preset di Map, un template e una skill per archiviarli.
+Plugin Cartographer che dà una struttura ai concetti studiati, fuori dai progetti: un preset di Map, tre template e una skill per archiviarli.
 
-Stato: progettazione. La cartella `plugin/` non esiste ancora: prima si chiudono le domande aperte di `docs/spec.md`.
+Stato: decisioni chiuse. La cartella `plugin/` non esiste ancora: il prossimo passo è scriverla seguendo `docs/spec.md`.
 
 ## Prima di lavorare
 
