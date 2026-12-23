@@ -9,9 +9,9 @@ Almanac adds to the KB a place for what you study and a procedure for filing it.
 ```yaml
 schema: 2
 name: almanac
-version: 0.1.0
+version: 0.2.0
 display_name: Almanac
-description: A map preset for studied concepts and a skill that files them.
+description: Map presets for studied concepts, in English or Italian, and a skill that files them.
 cartographer: ">=0.33.0"
 components:
   client:
@@ -26,13 +26,14 @@ Meridian is Cartographer's server, Compass its client.
 
 | Piece | Side | Path in `plugin/` | What it holds |
 |---|---|---|---|
-| `knowledge` preset | Meridian | `presets/knowledge/preset.yaml` | The contract of a thematic Map: types, required fields, allowed values and templates |
-| `concept` template | Meridian | `presets/knowledge/templates/concept.md` | An explained idea |
-| `knowledge-reference` template | Meridian | `presets/knowledge/templates/knowledge-reference.md` | Data to look up, and the Map's overview |
-| `open-question` template | Meridian | `presets/knowledge/templates/open-question.md` | An open question |
+| `knowledge-en` preset | Meridian | `presets/knowledge-en/` | The contract of a thematic Map with English headings: types, required fields, allowed values and templates |
+| `knowledge-it` preset | Meridian | `presets/knowledge-it/` | The same contract, with Italian headings |
+| `concept-en` and `concept` templates | Meridian | `templates/` of each preset | An explained idea, in English and in Italian |
+| `open-question-en` and `open-question` templates | Meridian | `templates/` of each preset | An open question, in English and in Italian |
+| `knowledge-reference` template | Meridian | `templates/` of both presets, identical | Data to look up, and the Map's overview |
 | `almanac-capture` skill | Compass | `skills/almanac-capture/SKILL.md` | The procedure the agent follows when you say "save this concept" ("salva questo concetto") |
 
-The preset is applied once per thematic Map. The agent reads `preset_list`, writes the templates with `artifact_write` and calls `map_create`. If the KB already has a template with the same name but different content, it stops and asks. This is why the template for `Reference` pages is not called `reference`: other Maps already use that name.
+One of the two presets is applied, once per thematic Map. The agent reads `preset_list`, writes the templates with `artifact_write` and calls `map_create`. If the KB already has a template with the same name but different content, it stops and asks. This is why the template for `Reference` pages is not called `reference`: other Maps already use that name.
 
 ## Types and fields
 
@@ -40,9 +41,9 @@ The Map accepts three types. The first two are content, the third records what i
 
 | Type | When to use it | Required fields | Template |
 |---|---|---|---|
-| `Concept` | Explains an idea: what it is and why it matters | `status`, `tags`, `provenance`, `review_after`, `aliases` | `concept` |
+| `Concept` | Explains an idea: what it is and why it matters | `status`, `tags`, `provenance`, `review_after`, `aliases` | `concept-en` or `concept` |
 | `Reference` | Collects data to look up: tables, commands, limits, formulas | `status`, `tags`, `provenance`, `review_after` | `knowledge-reference` |
-| `Contradiction` | Records an open question someone means to come back to. Minor doubts stay in the text | `contradiction_kind`, `resolution_status`, `involves` | `open-question` |
+| `Contradiction` | Records an open question someone means to come back to. Minor doubts stay in the text | `contradiction_kind`, `resolution_status`, `involves` | `open-question-en` or `open-question` |
 
 Fields are declared per type and not with `*`, because a `Contradiction` does not use `status`.
 
@@ -51,19 +52,28 @@ Allowed values:
 - `status`, for `Concept` and `Reference`: `active` (valid), `deprecated` (no longer valid, with no replacement), `superseded` (replaced by another page). A half-understood concept is `active`, with a linked open question.
 - `resolution_status`, for `Contradiction`: `open`, `resolved`, `wontfix`.
 
-`provenance` lists the IDs of the `Source` pages. It also accepts free text, for example "esperienza diretta su wedding" (first-hand experience on the `wedding` project).
+`provenance` lists the IDs of the `Source` pages. It also accepts free text, for example "first-hand experience on project X".
 
-Template sections. The headings are in Italian, because they end up on the pages:
+Template sections:
 
 | Template | Required | Optional |
 |---|---|---|
-| `concept` | "In breve" (in short), "Perché conta" (why it matters) | "Dove l'ho applicato" (where I applied it), "Da non confondere con" (not to be confused with), "Domande aperte" (open questions) |
+| `concept-en` | In short, Why it matters | Where I applied it, Not to be confused with, Open questions |
+| `concept` | In breve, Perché conta | Dove l'ho applicato, Da non confondere con, Domande aperte |
+| `open-question-en` | Question, What is missing to answer it | |
+| `open-question` | Domanda, Cosa manca per rispondere | |
 | `knowledge-reference` | None: free sections | |
-| `open-question` | "Domanda" (question), "Cosa manca per rispondere" (what is missing to answer it) | |
 
-There is no section for sources, because it would repeat `provenance`. "Domande aperte" holds only links to `Contradiction` pages.
+There is no section for sources, because it would repeat `provenance`. "Open questions" holds only links to `Contradiction` pages.
 
-**Language.** Pages are in Italian, with the title in English when that is the usual term, for example "Rate limiting". Cartographer 0.33.0 has no rules about the language of the content.
+### Language
+
+A thematic Map has one language, set by its preset ([ADR 0004](adr/0004-one-language-per-map.md)). The skill follows it for headings, text and `provenance` notes, whatever language the user asks in. Titles stay in English when that is the usual term, for example "Rate limiting".
+
+- **A new Map**: the skill proposes the language of the KB's other thematic Maps if they all share one, otherwise the one the user writes in, and waits for consent.
+- **Languages other than English and Italian**: the Map uses `knowledge-en`, with English headings and the text in the user's language.
+
+Cartographer 0.33.0 has no rules about the language of the content. Sections below go by their English names.
 
 ## Where a page goes
 
@@ -73,24 +83,24 @@ A page belongs in a thematic Map if it would still be true and useful without th
 - **No Map fits**: the skill proposes creating one from the preset and waits for consent. Never a "miscellaneous" Map.
 - **Existing project pages**: they are not migrated. The skill edits them only with the user's consent, even just to add a link.
 
-Every thematic Map opens with an **overview**: a `Reference` that links to every `Concept` and `Reference` in the Map, with "panoramica della Map" (Map overview) in `provenance` and a review date 12 months away. Pages do not link back to it with a fixed line: the same line on every page would be reported as `repeated_fact`.
+Every thematic Map opens with an **overview**: a `Reference` that links to every `Concept` and `Reference` in the Map, with "map overview" in `provenance` ("panoramica della Map" in an Italian Map) and a review date 12 months away. Pages do not link back to it with a fixed line: the same line on every page would be reported as `repeated_fact`.
 
 ## The skill's procedure
 
 The skill writes only when the user asks. During other work it may offer, in one line, to save a reusable concept. It may do so several times in a session, as long as the concepts are different. It does not repeat an offer that was accepted or declined.
 
-1. **Search** the whole KB for the Italian term, the English term, the acronym and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
+1. **Search** the whole KB for the term in the user's language, in the Map's language and in English, the acronym and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
 2. **Decide** whether the concept is new, using the table below.
 3. **Register the sources** with `source_register`, which recognizes duplicates. If the `sources` journal is missing, the skill says so and asks: it does not create the journal on its own.
 4. **Write** the page from the template, in the user's words. The same write adds the index entry and the link from the overview.
-5. **Link the projects** that use the concept under "Dove l'ho applicato", and propose the reverse link on the project pages.
+5. **Link the projects** that use the concept under "Where I applied it", and propose the reverse link on the project pages.
 6. **Record the open questions** as `Contradiction` pages of kind `open_question`, linked from the concept.
 
 | What it finds | What it does |
 |---|---|
 | Same definition, another name | Updates the page and adds the name to `aliases` |
 | A special case ("token bucket" of "rate limiting") | A new page if it has a definition of its own, otherwise a `###` section in the existing one |
-| A neighboring concept ("throttling" and "rate limiting") | Two pages, linked to each other under "Da non confondere con" |
+| A neighboring concept ("throttling" and "rate limiting") | Two pages, linked to each other under "Not to be confused with" |
 | Doubt | Asks the user and writes nothing |
 
 ### Expiry
@@ -122,6 +132,7 @@ The two skills stay separate and neither calls the other. `cartographer-kb-inges
 - A page with no incoming and no outgoing links is refused, and the Map's index does not count. The documentation asks for an incoming link, but in the test of 2026-12-23 an outgoing one was enough. The only page of a Map is exempt.
 - The same line on several pages is reported as `repeated_fact`.
 - `source_register` writes to a journal, `sources` by default, and does not create it.
+- A section alias is not kept: on write, the server renames the heading to the main one. Tested on 0.33.1.
 - `supersede` is refused while a valid page, the overview included, links to the page being retired. With `deprecated`, the index entry must also be removed by hand.
 - `supersede` writes `status: superseded`. `archived` means "finished and already carried over elsewhere", not "wrong".
 - `review_after` accepts only `YYYY-MM-DD` or an RFC 3339 date. A past date is reported as `stale_claim`.
@@ -146,30 +157,32 @@ plugins:
 After installation, once per KB:
 
 1. Create the `sources` journal, if it is missing.
-2. Apply the preset to create the first thematic Map. In the author's KB this was `data-architecture`; `martech` will be created with its first concept.
+2. Apply the preset of the chosen language to create the first thematic Map. In the author's KB this was `data-architecture`; `martech` will be created with its first concept.
 3. Write the Map's overview.
 
 ## Acceptance criteria
 
 1. `cartographer plugin validate plugin` passes.
 2. Used twice on the same concept, the skill updates the page and does not create a second one.
-3. The same concept, saved under its Italian and its English name, stays one page.
+3. The same concept, saved under its names in two languages, stays one page.
 4. A similar but distinct concept produces two pages linked to each other.
 5. An expired page triggers a warning, and the date does not change without checking the sources.
-6. Applying the preset leaves the templates already in the KB untouched.
+6. Applying a preset leaves the templates already in the KB untouched.
+7. Every page follows its Map's language, whatever language the user asks in.
 
 ## Status
 
-Version 0.1.0 is in `plugin/` and has been installed since 2026-12-23 on the author's server and one client, with Cartographer 0.33.1. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
+Version 0.2.0 is in `plugin/` and adds English Maps. Version 0.1.0 has been installed since 2026-12-23 on the author's server and one client, with Cartographer 0.33.1. Moving to 0.2.0 needs no change to a KB made with 0.1.0: its templates are identical to those of `knowledge-it`. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
 
-Tested the same day on a temporary Meridian 0.33.0, calling the tools in the order the skill prescribes:
+Tested on temporary servers, calling the tools in the order the skill prescribes:
 
-- **Passed**: criteria 1 and 6.
+- **Passed by 0.1.0**, on Meridian 0.33.0: criteria 1 and 6.
+- **Passed by 0.2.0**, on Meridian 0.33.1: criteria 1 and 6, with an Italian and an English Map in the same KB. Each kept its own headings, and the Italian Map refused an English template.
 
-The skill was then used in real sessions with Claude Code, on the real KB:
+Version 0.1.0 of the skill was then used in real sessions with Claude Code, on the real KB:
 
 - **Passed**: criteria 2, 3 and 4. "Rate limiting", asked for again as "limitazione di frequenza", stayed one page, with the Italian name added to `aliases`. "Throttling" got its own page, linked to the first in both directions.
-- **To be tested**: criterion 5 in a real session. The platform side is verified: a past date is reported. Other agents are still to be tested too.
+- **To be tested**: the 0.2.0 skill in a real session, criterion 7 included, and criterion 5. The platform side is verified: a past date is reported. Other agents are still to be tested too.
 
 ## Open questions
 

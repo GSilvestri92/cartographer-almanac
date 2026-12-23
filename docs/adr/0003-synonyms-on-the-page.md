@@ -1,6 +1,6 @@
 # Synonyms live on the page, not in glossary.yaml
 
-Cartographer's search matches words, not meaning: without synonyms, "limitazione di frequenza" does not find "Rate limiting", and the skill would create a duplicate. Every `Concept` therefore lists its Italian term, English term and acronym in `aliases`. Search also reads page metadata, so this one field is enough, and it is written together with the page.
+Cartographer's search matches words, not meaning: without synonyms, "limitazione di frequenza" does not find "Rate limiting", and the skill would create a duplicate. Every `Concept` therefore lists its other names in `aliases`: the terms in the user's language and in English, and the acronym. Search also reads page metadata, so this one field is enough, and it is written together with the page.
 
 ## Considered Options
 

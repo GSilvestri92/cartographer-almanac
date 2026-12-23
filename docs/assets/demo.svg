@@ -65,8 +65,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;f
 <rect x="702" y="124" width="68" height="22" rx="11" fill="#dbe8f4"/><text x="736" y="139" text-anchor="middle" class="w b" style="fill:#1f3a5f">Concept</text>
 <text x="702" y="174" class="h">Rate limiting</text>
 <text x="702" y="195" class="w">also: limitazione di frequenza, RL</text>
-<text x="702" y="225" class="s b">In breve</text><rect x="702" y="235" width="236" height="8" rx="4" class="l"/><rect x="702" y="250" width="170" height="8" rx="4" class="l"/>
-<text x="702" y="283" class="s b">Perché conta</text><rect x="702" y="293" width="210" height="8" rx="4" class="l"/>
+<text x="702" y="225" class="s b">In short</text><rect x="702" y="235" width="236" height="8" rx="4" class="l"/><rect x="702" y="250" width="170" height="8" rx="4" class="l"/>
+<text x="702" y="283" class="s b">Why it matters</text><rect x="702" y="293" width="210" height="8" rx="4" class="l"/>
 <path d="M702 360h240" stroke="#e3eaf0" stroke-width="1.5"/>
 <text x="702" y="381" class="w">Sources: 1 web page</text><text x="702" y="399" class="w">Review after: 2027-12-23</text>
 </g>

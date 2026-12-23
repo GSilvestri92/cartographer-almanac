@@ -1,0 +1,17 @@
+description: A thematic map for studied concepts, reference data and open questions, with Italian headings.
+kind: map
+title: Knowledge
+concept_types: [Concept, Reference, Contradiction]
+required_fields:
+  Concept: [status, tags, provenance, review_after, aliases]
+  Reference: [status, tags, provenance, review_after]
+  Contradiction: [contradiction_kind, resolution_status, involves]
+field_values:
+  Concept:
+    status: [active, deprecated, superseded]
+  Reference:
+    status: [active, deprecated, superseded]
+  Contradiction:
+    resolution_status: [open, resolved, wontfix]
+templates: [concept, knowledge-reference, open-question]
+default_template: concept

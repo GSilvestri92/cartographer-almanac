@@ -6,7 +6,7 @@
 
 A [Cartographer](https://github.com/BeppeTemp/cartographer) plugin that gives the concepts you study<br>a place in your knowledge base, outside any single project.
 
-![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-1f3a5f)
+![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-1f3a5f)
 ![Cartographer 0.33.0 or later](https://img.shields.io/badge/cartographer-%E2%89%A5%200.33.0-c2760c)
 ![Permissions: none](https://img.shields.io/badge/permissions-none-15803d)
 [![MIT license](https://img.shields.io/badge/license-MIT-666666)](LICENSE)
@@ -20,7 +20,7 @@ A nautical *almanac* collects values worked out once, so nobody has to redo the 
 ## 🎬 What the demo shows
 
 1. 💬 **You ask.** "Save this concept: rate limiting."
-2. 🔎 **The agent looks first.** It searches for every name of the concept, in English and Italian. There is no page yet, so it writes one.
+2. 🔎 **The agent looks first.** It searches for every name of the concept, in your language and in English. There is no page yet, so it writes one.
 3. 🔁 **You ask again, under another name.** A month later it is "limitazione di frequenza", with a new detail.
 4. ✅ **Still one page.** The agent recognizes the concept and updates the page it already has.
 
@@ -34,6 +34,7 @@ The demo is an illustration, not a recording.
 | 🧭 **Neighbors, not duplicates** | Similar concepts, such as *throttling* and *rate limiting*, get two pages that link to each other and say how they differ. |
 | 📚 **Sources included** | Every page says where its content comes from. |
 | ⏳ **Knowledge that expires** | Every page has a review date: 24, 12 or 6 months away, depending on how fast the subject changes. |
+| 🌍 **Your language** | Each map has one language, and you can ask in any. Headings come in English and Italian. |
 | ❓ **Open questions** | What you still don't know is recorded and linked to its concept. |
 | ✋ **You decide** | The skill tells the agent to write only when you ask. During other work it may only suggest saving something. |
 
@@ -41,8 +42,8 @@ The demo is an illustration, not a recording.
 
 | | Piece | What it does |
 |---|---|---|
-| 🗺️ | `knowledge` preset | The rules of a thematic map: page types, required fields and allowed values |
-| 📝 | Three templates | `concept`, `knowledge-reference` and `open-question` |
+| 🗺️ | Two presets | `knowledge-en` and `knowledge-it`: the rules of a thematic map, with English or Italian headings |
+| 📝 | Templates | One for concepts, one for reference data and one for open questions |
 | 🤖 | `almanac-capture` skill | The procedure your agent follows to file a concept |
 
 ### Where does a page go?
@@ -92,7 +93,7 @@ cartographer sync
 
 **4.** 🗺️ **First map.** Start a new agent session and ask: **"Create a thematic map for data architecture"**, or for the subject you study.
 
-To update, repeat steps 2 and 3: every version has a new digest.
+To update, repeat steps 2 and 3: every version has a new digest. Maps created with 0.1.0 are Italian and keep working as they are.
 
 ## 💬 Ask your agent
 
@@ -100,16 +101,16 @@ To update, repeat steps 2 and 3: every version has a new digest.
 |---|---|
 | "Save this concept: rate limiting" | Creates the page, or updates the one you have |
 | "File this table of HTTP status codes" | Saves it as reference data |
-| "Create a thematic map for machine learning" | Creates a new map from the preset |
+| "Create a thematic map for machine learning" | Proposes a language, then creates the map from its preset |
 
 To absorb a whole document, use Cartographer's own `cartographer-kb-ingest` skill instead.
 
 > [!NOTE]
-> 🇮🇹 **Pages are written in Italian**, with the title in English when that is the usual term. The template headings are in Italian too. The language is not configurable yet.
+> 🌍 **Another language?** Use an English map: its headings stay in English, and the text can be in your language. A map's language is chosen when you create it.
 
 ## 🚧 Status
 
-Version 0.1.0 is an early release. The preset, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows. In a first real session with Claude Code, the skill kept one page for a concept asked for in English and then in Italian, and gave a similar concept its own linked page. How it handles a page past its review date, and other agents, have not been tested yet. The [specification](docs/spec.md) has the details.
+Version 0.2.0 is an early release. The presets, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows, with an English and an Italian map side by side. In a first real session with Claude Code, version 0.1.0 of the skill kept one page for a concept asked for in English and then in Italian, and gave a similar concept its own linked page. Still to be tested in real use: this version of the skill, a page past its review date, and other agents. The [specification](docs/spec.md) has the details.
 
 ## 🧑‍💻 Development
 
