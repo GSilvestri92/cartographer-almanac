@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # the release tags are compared below
 
       # The oldest version the manifest accepts, then the newest one tested.
       # The hashes are pinned here: a release asset that changes stops the job.
@@ -53,9 +54,20 @@ jobs:
             diff "$RUNNER_TEMP/en" "$RUNNER_TEMP/it"
           done
 
+      # ADR 0005: a released template never changes, a new slug is added instead.
+      - name: Compare the templates with every release
+        run: |
+          tags=$(git tag --list 'v*')
+          [ -n "$tags" ] || { echo "::error::No release tag found"; exit 1; }
+          for tag in $tags; do
+            changed=$(git diff --no-renames --diff-filter=a --name-only "$tag" HEAD -- 'plugin/presets/*/templates/*')
+            [ -z "$changed" ] || { echo "::error::Templates released in $tag were changed or removed:" $changed; exit 1; }
+          done
+
       - name: Check the version and the line endings
         run: |
           version=$(sed -n 's/^version: //p' plugin/cartographer-plugin.yaml)
           grep -qF "badge/version-$version-" README.md || { echo "::error::README.md badge is not $version"; exit 1; }
+          grep -qF -- "--branch v$version " README.md || { echo "::error::The clone command in README.md is not v$version"; exit 1; }
           grep -qxF "version: $version" docs/spec.md || { echo "::error::The manifest in docs/spec.md is not $version"; exit 1; }
           if git grep --cached -lI $'\r'; then echo "::error::These files have CRLF line endings"; exit 1; fi
