@@ -110,21 +110,21 @@ To absorb a whole document, use Cartographer's own `cartographer-kb-ingest` skil
 
 ## 🚧 Status
 
-Version 0.2.1 is an early release. The presets, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows, with an English and an Italian map side by side. In a first real session with Claude Code, version 0.1.0 of the skill kept one page for a concept asked for in English and then in Italian, and gave a similar concept its own linked page. Still to be tested in real use: this version of the skill, a page past its review date, and other agents. The [specification](docs/spec.md) has the details.
+Almanac is an early release. The presets, the templates and the KB calls behind the skill have been tested on temporary KBs, and a first version of the skill in real sessions with Claude Code. Still to be tested in real use: the current skill, a page past its review date, and other agents. The [specification](docs/spec.md#status) has the details.
 
 ## 🧑‍💻 Development
 
 ```sh
-cartographer plugin validate plugin
+bash tests/check.sh
 ```
 
-Run it after every change in `plugin/`. It works offline and installs nothing. Every pull request runs it too, and checks that the two presets match.
+Run it after every change. It works offline and installs nothing. Every pull request runs it too.
 
 📚 **Documentation:** [specification](docs/spec.md), [decisions](docs/adr/), [glossary](GLOSSARY.md) and [rules for agents](AGENTS.md).
 
 ### 🤝 Contributing
 
-Issues and pull requests are welcome, in English. Read the specification and the decisions first: they explain why things are the way they are. `main` is protected, so work on a branch and open a pull request.
+Issues and pull requests are welcome, in English. [CONTRIBUTING.md](CONTRIBUTING.md) explains the structure, the checks and the releases.
 
 ## 🧭 Related plugins
 
