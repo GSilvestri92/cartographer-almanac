@@ -1,0 +1,61 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The oldest version the manifest accepts, then the newest one tested.
+      # The hashes are pinned here: a release asset that changes stops the job.
+      - name: Validate the plugin
+        run: |
+          validate() {
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/cartographer" \
+              "https://github.com/BeppeTemp/cartographer/releases/download/v$1/cartographer-linux-amd64"
+            echo "$2  $RUNNER_TEMP/cartographer" | sha256sum --check --quiet
+            chmod +x "$RUNNER_TEMP/cartographer"
+            echo "Cartographer $1"
+            "$RUNNER_TEMP/cartographer" plugin validate plugin
+          }
+          validate 0.33.0 3bfb7f62e68ed691356ce747ae03eada6a55e7fb36a4bc75a3acbc4b482c2ff7
+          validate 0.33.1 52ad655085730ede11929d4082c6daef17580981ff91b2ec9c06be975c103490
+
+      - name: Compare the two presets
+        run: |
+          en=plugin/presets/knowledge-en
+          it=plugin/presets/knowledge-it
+          contract() { grep -vE '^(description|templates|default_template):' "$1"; }
+          fields() { sed -n '2,/^---$/p' "$1" | grep -v '^x-template.optional_sections:'; }
+          contract $en/preset.yaml > "$RUNNER_TEMP/en"
+          contract $it/preset.yaml > "$RUNNER_TEMP/it"
+          diff "$RUNNER_TEMP/en" "$RUNNER_TEMP/it"
+          diff $en/templates/knowledge-reference.md $it/templates/knowledge-reference.md
+          for name in concept open-question; do
+            fields $en/templates/$name-en.md > "$RUNNER_TEMP/en"
+            fields $it/templates/$name.md > "$RUNNER_TEMP/it"
+            diff "$RUNNER_TEMP/en" "$RUNNER_TEMP/it"
+          done
+
+      - name: Check the version and the line endings
+        run: |
+          version=$(sed -n 's/^version: //p' plugin/cartographer-plugin.yaml)
+          grep -qF "badge/version-$version-" README.md || { echo "::error::README.md badge is not $version"; exit 1; }
+          grep -qxF "version: $version" docs/spec.md || { echo "::error::The manifest in docs/spec.md is not $version"; exit 1; }
+          if git grep --cached -lI $'\r'; then echo "::error::These files have CRLF line endings"; exit 1; fi
