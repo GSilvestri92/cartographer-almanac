@@ -9,7 +9,7 @@ Almanac adds to the KB a place for what you study and a procedure for filing it.
 ```yaml
 schema: 2
 name: almanac
-version: 0.2.1
+version: 0.2.2
 display_name: Almanac
 description: Map presets for studied concepts, in English or Italian, and a skill that files them.
 cartographer: ">=0.33.0"
@@ -90,6 +90,8 @@ Every thematic Map opens with an **overview**: a `Reference` that links to every
 ## The skill's procedure
 
 The skill writes only when the user asks. During other work it may offer, in one line, to save a reusable concept. It may do so several times in a session, as long as the concepts are different. It does not repeat an offer that was accepted or declined.
+
+It never writes credentials to the KB, URLs with tokens included, because every write is a git commit and stays in the history.
 
 1. **Search** the whole KB for the term in the user's language, in the Map's language and in English, the acronym with its long form and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
 2. **Decide** whether the concept is new, using the table below.
@@ -182,7 +184,7 @@ The last version that passed each criterion. The skill's behavior was tried with
 
 | Criterion | Passed by | On Cartographer |
 |---|---|---|
-| 1 | 0.2.1 | 0.33.1 |
+| 1 | 0.2.2 | 0.33.1 |
 | 2, 3, 4 | 0.1.0 | Not recorded |
 | 5 | To be tested. The platform does report a past date | |
 | 6 | 0.2.0 | 0.33.1 |
