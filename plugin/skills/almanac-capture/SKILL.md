@@ -1,7 +1,7 @@
 ---
 name: almanac-capture
 description: File a studied concept in a Cartographer KB, updating its page if one already exists under another name or language. Use when the user asks, in any language, to save, file or update a concept or reference data ("save this concept", "salva questo concetto"), or to create a thematic map for what they study. To absorb a whole document use cartographer-kb-ingest.
-version: "0.2"
+version: "0.2.1"
 ---
 # Almanac capture
 
@@ -39,7 +39,8 @@ Always do this before writing.
 1. List the names of the concept: the term in the user's language, in the map's language and in
    English, the acronym, common synonyms.
 2. Run `search` once per name over the whole KB, with no `scope` and with `record_miss: false`.
-   Search matches words, not meaning: one query is never enough.
+   Search matches words, not meaning: one query is never enough. It also ignores terms under three
+   characters, so for a short acronym ("RL", "CI") always search its long form too.
 3. Read the plausible hits with `concept_read` and compare definitions, not titles.
 
 | What you find | What to do |
@@ -48,6 +49,7 @@ Always do this before writing.
 | A special case ("token bucket" of "rate limiting") | A new page if it has a definition of its own, otherwise a `###` heading in the existing page |
 | A neighbour ("throttling" and "rate limiting") | Two pages, each linking the other under "Not to be confused with" |
 | The idea explained inside a project page | A new thematic page; leave the project text where it is |
+| A retired page (`status: superseded` or `deprecated`) | `superseded`: work on the page named in `superseded_by`. `deprecated`: tell the user, and ask whether to bring it back or write a new page |
 | You cannot tell | Ask the user and write nothing |
 
 If a page you rely on has a `review_after` before today, tell the user it is out of date. Use it
@@ -90,7 +92,8 @@ their English names.
 ## 5. Register the sources
 
 Call `source_register` for each source the page relies on, with `ingest_status: ingested`. If it
-returns `duplicate: true`, use the ID it returns. Put the source IDs in `provenance`.
+returns `duplicate: true`, use the ID it returns. If that source is still `pending`, leave it so and tell
+the user: it may be waiting for a full ingest. Put the source IDs in `provenance`.
 
 If there is no source, `provenance` takes plain text, such as `first-hand experience on
 project X`. Never invent a source.
@@ -108,7 +111,8 @@ Fields:
 - `status`: `active`. A half-understood concept is still `active`, with an open question. To
   retire a page, see the end of this step.
 - `tags`: a list. Reuse the KB's existing tags.
-- `aliases` (Concept only): all the other names from step 2, acronym included.
+- `aliases` (Concept only): all the other names from step 2, acronym included with its long form. An empty
+  list is refused: if the concept has no other name, repeat its title. Never invent a synonym.
 - `provenance`: a list, from step 5.
 - `review_after`: `YYYY-MM-DD`, counted from today. 24 months for a stable principle, 12 by default,
   6 for anything that depends on versions, prices or products. Tell the user the date you chose.
@@ -130,7 +134,7 @@ Do not add a fixed "part of <map>" line to each page: the same line on several p
 Put everything in **one** `concept_batch`, because a page with no links is refused:
 
 - a `write` of the new page with its `shape` and `index_entry: true`;
-- a `patch` of the overview that adds the link and drops the "none yet" line if there is one, with the `if_match` you got from reading it;
+- a `patch` of the overview that adds the link and drops the "None yet." line if there is one, with the `if_match` you got from reading it;
 - a `write` for each open question, also with `index_entry: true`;
 - a `patch` of each neighbouring concept.
 
@@ -141,6 +145,13 @@ To retire a page, only when the user agrees it is no longer valid, first remove 
 to it, starting with the overview: a live page may not link a retired one. Then, if another page
 replaces it, call `supersede`. If nothing does, set `status: deprecated` and remove its line from
 the map's index with `index_patch`.
+
+To close an open question, when the user answers it or drops it, put the answer in the concept. Then, in
+one `concept_batch`:
+
+- `patch` the concept: remove the link under "Open questions", and the heading too if nothing is left;
+- `patch` the question: set `resolution_status` to `resolved`, or `wontfix` if it was dropped, and add
+  a link to the concept in its text. Without that link the question is an orphan and the write is refused.
 
 ## 7. Finish
 
@@ -165,4 +176,5 @@ one the user writes in. Italian uses `almanac/knowledge-it`. Every other languag
 4. Write the overview page (step 4 has its name and headings) with `concept_batch` and
    `index_entry: true`: `type: Reference`, `shape: knowledge-reference`, `status: active`, `tags`,
    `provenance` and `review_after` 12 months from today. It links every concept and reference of the map.
+   Under a heading with no pages yet, write "None yet." ("Ancora nessuno." in an Italian map).
 5. Add the map to the KB's root index if a finding asks for it.

@@ -9,7 +9,7 @@ Almanac adds to the KB a place for what you study and a procedure for filing it.
 ```yaml
 schema: 2
 name: almanac
-version: 0.2.0
+version: 0.2.1
 display_name: Almanac
 description: Map presets for studied concepts, in English or Italian, and a skill that files them.
 cartographer: ">=0.33.0"
@@ -52,6 +52,8 @@ Allowed values:
 - `status`, for `Concept` and `Reference`: `active` (valid), `deprecated` (no longer valid, with no replacement), `superseded` (replaced by another page). A half-understood concept is `active`, with a linked open question.
 - `resolution_status`, for `Contradiction`: `open`, `resolved`, `wontfix`.
 
+`aliases` cannot be empty: a concept with no other name repeats its title ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
+
 `provenance` lists the IDs of the `Source` pages. It also accepts free text, for example "first-hand experience on project X".
 
 Template sections:
@@ -89,18 +91,20 @@ Every thematic Map opens with an **overview**: a `Reference` that links to every
 
 The skill writes only when the user asks. During other work it may offer, in one line, to save a reusable concept. It may do so several times in a session, as long as the concepts are different. It does not repeat an offer that was accepted or declined.
 
-1. **Search** the whole KB for the term in the user's language, in the Map's language and in English, the acronym and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
+1. **Search** the whole KB for the term in the user's language, in the Map's language and in English, the acronym with its long form and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
 2. **Decide** whether the concept is new, using the table below.
-3. **Register the sources** with `source_register`, which recognizes duplicates. If the `sources` journal is missing, the skill says so and asks: it does not create the journal on its own.
+3. **Register the sources** with `source_register`, which recognizes duplicates. A source already there as `pending` stays so, because it may be waiting for a full ingest, and the skill tells the user. If the `sources` journal is missing, the skill says so and asks: it does not create the journal on its own.
 4. **Write** the page from the template, in the user's words. The same write adds the index entry and the link from the overview.
 5. **Link the projects** that use the concept under "Where I applied it", and propose the reverse link on the project pages.
-6. **Record the open questions** as `Contradiction` pages of kind `open_question`, linked from the concept.
+6. **Record the open questions** as `Contradiction` pages of kind `open_question`, linked from the concept. When one is answered or dropped, the answer goes in the concept, the question becomes `resolved` or `wontfix` and links to the concept, and the concept drops its link.
 
 | What it finds | What it does |
 |---|---|
 | Same definition, another name | Updates the page and adds the name to `aliases` |
 | A special case ("token bucket" of "rate limiting") | A new page if it has a definition of its own, otherwise a `###` section in the existing one |
 | A neighboring concept ("throttling" and "rate limiting") | Two pages, linked to each other under "Not to be confused with" |
+| A page already `superseded` | Works on the page that replaced it |
+| A page already `deprecated` | Asks whether to bring it back or write a new one |
 | Doubt | Asks the user and writes nothing |
 
 ### Expiry
@@ -136,6 +140,8 @@ The two skills stay separate and neither calls the other. `cartographer-kb-inges
 - `supersede` is refused while a valid page, the overview included, links to the page being retired. With `deprecated`, the index entry must also be removed by hand.
 - `supersede` writes `status: superseded`. `archived` means "finished and already carried over elsewhere", not "wrong".
 - `review_after` accepts only `YYYY-MM-DD` or an RFC 3339 date. A past date is reported as `stale_claim`.
+- A required field with an empty list counts as missing, and the write is refused. Tested on 0.33.1.
+- Search ignores terms under three characters. Tested on 0.33.1.
 - Search matches words and also reads the frontmatter. When a page is created, Cartographer only points out titles that are nearly the same.
 
 ## Repository and installation
@@ -172,17 +178,18 @@ After installation, once per KB:
 
 ## Status
 
-Version 0.2.0 is in `plugin/` and adds English Maps. Version 0.1.0 has been installed since 2026-12-23 on the author's server and one client, with Cartographer 0.33.1. Moving to 0.2.0 needs no change to a KB made with 0.1.0: its templates are identical to those of `knowledge-it`. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
+Version 0.2.1 is in `plugin/`: it corrects the skill and leaves the presets as they were in 0.2.0, which added English Maps. Version 0.2.0 has been installed since 2026-12-23 on the author's server and one client, with Cartographer 0.33.1. Moving from 0.1.0 needs no change to a KB made with 0.1.0: its templates are identical to those of `knowledge-it`. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
 
 Tested on temporary servers, calling the tools in the order the skill prescribes:
 
 - **Passed by 0.1.0**, on Meridian 0.33.0: criteria 1 and 6.
 - **Passed by 0.2.0**, on Meridian 0.33.1: criteria 1 and 6, with an Italian and an English Map in the same KB. Each kept its own headings, and the Italian Map refused an English template.
+- **Passed by 0.2.1**, on Meridian 0.33.1: criterion 1, a concept whose only alias is its title, closing an open question, and citing a source that is still `pending`.
 
 Version 0.1.0 of the skill was then used in real sessions with Claude Code, on the real KB:
 
 - **Passed**: criteria 2, 3 and 4. "Rate limiting", asked for again as "limitazione di frequenza", stayed one page, with the Italian name added to `aliases`. "Throttling" got its own page, linked to the first in both directions.
-- **To be tested**: the 0.2.0 skill in a real session, criterion 7 included, and criterion 5. The platform side is verified: a past date is reported. Other agents are still to be tested too.
+- **To be tested**: the 0.2.1 skill in a real session, criterion 7 included, and criterion 5. The platform side is verified: a past date is reported. Other agents are still to be tested too.
 
 ## Open questions
 

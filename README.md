@@ -6,7 +6,7 @@
 
 A [Cartographer](https://github.com/BeppeTemp/cartographer) plugin that gives the concepts you study<br>a place in your knowledge base, outside any single project.
 
-![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-1f3a5f)
+![Version 0.2.1](https://img.shields.io/badge/version-0.2.1-1f3a5f)
 ![Cartographer 0.33.0 or later](https://img.shields.io/badge/cartographer-%E2%89%A5%200.33.0-c2760c)
 ![Permissions: none](https://img.shields.io/badge/permissions-none-15803d)
 [![MIT license](https://img.shields.io/badge/license-MIT-666666)](LICENSE)
@@ -110,7 +110,7 @@ To absorb a whole document, use Cartographer's own `cartographer-kb-ingest` skil
 
 ## 🚧 Status
 
-Version 0.2.0 is an early release. The presets, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows, with an English and an Italian map side by side. In a first real session with Claude Code, version 0.1.0 of the skill kept one page for a concept asked for in English and then in Italian, and gave a similar concept its own linked page. Still to be tested in real use: this version of the skill, a page past its review date, and other agents. The [specification](docs/spec.md) has the details.
+Version 0.2.1 is an early release. The presets, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows, with an English and an Italian map side by side. In a first real session with Claude Code, version 0.1.0 of the skill kept one page for a concept asked for in English and then in Italian, and gave a similar concept its own linked page. Still to be tested in real use: this version of the skill, a page past its review date, and other agents. The [specification](docs/spec.md) has the details.
 
 ## 🧑‍💻 Development
 
@@ -135,4 +135,4 @@ Almanac does not depend on either.
 
 ## 📄 License
 
-[MIT](LICENSE). The skills in `.claude/skills/` come from [mattpocock/skills](https://github.com/mattpocock/skills) and keep that repository's license.
+[MIT](LICENSE). The skills in `.claude/skills/` come from [mattpocock/skills](https://github.com/mattpocock/skills) and keep that repository's [MIT license](.claude/skills/LICENSE).

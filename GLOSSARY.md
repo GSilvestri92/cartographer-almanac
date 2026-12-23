@@ -29,5 +29,5 @@ Holds what is true only for one project, including the decisions that apply a **
 _Avoid_: Application map
 
 **Overview**:
-The **Reference** that opens a **Thematic Map** and leads to all of its pages.
+The **Reference** that opens a **Thematic Map** and leads to all of its **Concepts** and **References**.
 _Avoid_: Index, home

@@ -2,7 +2,7 @@
 
 A Cartographer plugin that gives structure to studied concepts, outside any project: Map presets in English and Italian, their templates and a skill that files them.
 
-Status: version 0.2.0 is written and tested on a temporary KB. What is installed and what is left to test: "Status" in `docs/spec.md`.
+Status: version 0.2.1 is written and tested on a temporary KB. What is installed and what is left to test: "Status" in `docs/spec.md`.
 
 ## Before you start
 
@@ -15,7 +15,7 @@ Status: version 0.2.0 is written and tested on a temporary KB. What is installed
 
 - `plugin/`: only what Cartographer installs, with `cartographer-plugin.yaml` at its root. Every file in here is part of the digest, so changing one means approving the plugin again.
 - `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`: outside the digest. `docs/assets/demo.svg` is the README's animated demo.
-- `.claude/skills/`: third-party skills, pinned by `skills-lock.json`. Don't edit them by hand.
+- `.claude/skills/`: third-party skills, pinned by `skills-lock.json`, with their license in `LICENSE`. Don't edit them by hand.
 
 ## Commands
 
