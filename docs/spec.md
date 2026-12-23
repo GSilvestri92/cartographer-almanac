@@ -71,7 +71,7 @@ Una pagina sta in una Map tematica se resterebbe vera e utile anche senza il pro
 - **Nessuna Map adatta**: la skill propone di crearne una dal preset e aspetta il consenso. Mai una Map «varie».
 - **Pagine di progetto esistenti**: non si migrano. La skill le modifica solo con il consenso dell'utente, anche per aggiungere un link.
 
-Ogni Map tematica si apre con una **panoramica**: una `Reference` che collega tutti i `Concept` e le `Reference` della Map, con «panoramica della Map» in `provenance` e una scadenza di 12 mesi. Ogni pagina la richiama con una riga prima della prima sezione, così anche la panoramica resta collegata.
+Ogni Map tematica si apre con una **panoramica**: una `Reference` che collega tutti i `Concept` e le `Reference` della Map, con «panoramica della Map» in `provenance` e una scadenza di 12 mesi. Le pagine non la richiamano: una riga uguale in ogni pagina verrebbe segnalata come `repeated_fact`.
 
 ## Procedura della skill
 
@@ -117,8 +117,10 @@ Le due skill restano separate e nessuna richiama l'altra. `cartographer-kb-inges
 - Un plugin non può dare a una skill il nome di una già inclusa in Cartographer.
 - Una Map con `concept_types` segnala ogni tipo non elencato, `Contradiction` compreso.
 - Se una Map dichiara dei template, ogni sua pagina deve seguirne uno. Le sezioni non previste dal template sono segnalate, salvo `x-template.open_sections: true`.
-- Ogni pagina deve essere collegata da un'altra: l'indice della Map non conta. Fa eccezione l'unica pagina di una Map.
+- Una pagina senza link in entrata né in uscita viene rifiutata, e l'indice della Map non conta. La documentazione chiede un link in entrata, ma nella prova del 2026-12-23 ne è bastato uno in uscita. Fa eccezione l'unica pagina di una Map.
+- La stessa riga in più pagine è segnalata come `repeated_fact`.
 - `source_register` scrive in un journal, di default `sources`, e non lo crea.
+- `supersede` è rifiutato finché una pagina valida, panoramica compresa, collega quella da ritirare. Con `deprecated` va tolta a mano anche la voce nell'indice.
 - `supersede` scrive `status: superseded`. `archived` significa «finito e già riversato altrove», non «sbagliato».
 - `review_after` accetta solo `YYYY-MM-DD` o una data RFC 3339. Una data passata è segnalata come `stale_claim`.
 - La ricerca è per parole e legge anche il frontmatter. Alla creazione di una pagina, Cartographer segnala solo i titoli quasi uguali.
@@ -156,9 +158,12 @@ Dopo l'installazione, una volta sola per KB:
 
 ## Stato
 
-Secondo la proposta, un prototipo minimo supera `plugin validate` e Meridian ne ha servito il preset. Il prototipo non è in questo repo. La skill è da provare.
+La prima versione è in `plugin/` dal 2026-12-23. Non è ancora installata, né sul server né sui client.
 
-Le decisioni di progetto sono chiuse dal 2026-12-23. Il plugin non è ancora scritto.
+Provata lo stesso giorno su un Meridian temporaneo, chiamando gli strumenti nell'ordine previsto dalla skill:
+
+- **Superati**: criteri 1 e 6.
+- **Verificati solo sul lato piattaforma**: criteri 2, 3, 4 e 5. La ricerca trova un concetto dai sinonimi italiani e inglesi, due concetti confinanti si collegano tra loro e una data superata è segnalata. Resta da provare che un agente segua la skill in una sessione reale.
 
 ## Domande aperte
 

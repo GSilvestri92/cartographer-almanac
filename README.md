@@ -2,7 +2,7 @@
 
 Plugin per [Cartographer](https://github.com/BeppeTemp/cartographer): un preset di Map e una skill per archiviare nella KB i concetti che studi.
 
-**Stato: decisioni chiuse, plugin da scrivere.** Non c'è ancora nulla da installare.
+**Stato: prima versione scritta, non ancora installata.** Per installarla, segui la [specifica](docs/spec.md#repository-e-installazione).
 
 ## Documentazione
 
@@ -12,7 +12,7 @@ Plugin per [Cartographer](https://github.com/BeppeTemp/cartographer): un preset 
 
 ## Lavorare al progetto
 
-Serve Cartographer 0.33.0 o successivo. Il prossimo passo è scrivere `plugin/` seguendo la [specifica](docs/spec.md). Se emerge una nuova decisione, apri il repo in Claude Code e lancia `/grill-with-docs`: l'intervista la chiude e aggiorna `docs/adr/` e `GLOSSARY.md`.
+Serve Cartographer 0.33.0 o successivo. Il plugin è in `plugin/`: dopo ogni modifica lancia `cartographer plugin validate plugin`. Se emerge una nuova decisione, apri il repo in Claude Code e lancia `/grill-with-docs`: l'intervista la chiude e aggiorna `docs/adr/` e `GLOSSARY.md`.
 
 Le skill sono in `.claude/skills/`, da [mattpocock/skills](https://github.com/mattpocock/skills), fissate da `skills-lock.json`.
 
