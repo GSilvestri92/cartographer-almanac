@@ -19,3 +19,7 @@ Le skill sono in `.claude/skills/`, da [mattpocock/skills](https://github.com/ma
 ## Plugin collegati
 
 **Inset** (`cartographer-inset`) e **Sextant** (`cartographer-sextant`) sono indipendenti da Almanac, ma ne leggono i concept come ogni altra pagina della KB.
+
+## Licenza
+
+[MIT](LICENSE). Le skill in `.claude/skills/` seguono la licenza del loro repository.
