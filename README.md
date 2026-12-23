@@ -109,7 +109,7 @@ To absorb a whole document, use Cartographer's own `cartographer-kb-ingest` skil
 
 ## 🚧 Status
 
-Version 0.1.0 is an early release. The preset, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows. How well an agent follows the skill in everyday sessions has not been tested yet. The [specification](docs/spec.md) lists what is left.
+Version 0.1.0 is an early release. The preset, the templates and the sequence of KB calls behind the skill have been tested on a temporary KB, on Windows. In a first real session with Claude Code, the skill kept one page for a concept asked for in English and then in Italian, and gave a similar concept its own linked page. How it handles a page past its review date, and other agents, have not been tested yet. The [specification](docs/spec.md) has the details.
 
 ## 🧑‍💻 Development
 

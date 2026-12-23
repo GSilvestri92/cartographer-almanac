@@ -2,7 +2,7 @@
 
 Plugin Cartographer che dà una struttura ai concetti studiati, fuori dai progetti: un preset di Map, tre template e una skill per archiviarli.
 
-Stato: versione 0.1.0 installata su server e client. Resta da provare la skill in una sessione reale: vedi «Stato» in `docs/spec.md`.
+Stato: versione 0.1.0 installata su server e client. La skill è provata in una sessione reale; resta il criterio 5, sulle pagine scadute: vedi «Stato» in `docs/spec.md`.
 
 ## Prima di lavorare
 
@@ -27,6 +27,7 @@ Lanciala dopo ogni modifica a `plugin/`. È offline e non installa nulla.
 
 ## Regole
 
+- `main` è protetto: ogni modifica passa da un branch e da una pull request.
 - L'approvazione di un plugin è dell'utente: mai `--yes` né `--approve-plugins` senza una sua richiesta esplicita per quel plugin.
 - Non cambiare la configurazione di Meridian e non riavviarlo senza chiedere.
 - Dichiara nel manifest il minimo dei permessi.
