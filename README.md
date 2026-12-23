@@ -2,7 +2,7 @@
 
 Plugin per [Cartographer](https://github.com/BeppeTemp/cartographer): un preset di Map e una skill per archiviare nella KB i concetti che studi.
 
-**Stato: prima versione scritta, non ancora installata.** Per installarla, segui la [specifica](docs/spec.md#repository-e-installazione).
+**Stato: versione 0.1.0, installata e in prova.** Per installarla su un'altra macchina, segui la [specifica](docs/spec.md#repository-e-installazione).
 
 ## Documentazione
 

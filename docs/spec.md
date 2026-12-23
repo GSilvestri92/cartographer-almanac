@@ -158,9 +158,9 @@ Dopo l'installazione, una volta sola per KB:
 
 ## Stato
 
-La prima versione è in `plugin/` dal 2026-12-23. Non è ancora installata, né sul server né sui client.
+La versione 0.1.0 è in `plugin/` ed è installata dal 2026-12-23 sul server e su un client, con Cartographer 0.33.1. Nella KB ci sono il journal `sources` e la Map `data-architecture`, per ora con la sola panoramica.
 
-Provata lo stesso giorno su un Meridian temporaneo, chiamando gli strumenti nell'ordine previsto dalla skill:
+Provata lo stesso giorno su un Meridian 0.33.0 temporaneo, chiamando gli strumenti nell'ordine previsto dalla skill:
 
 - **Superati**: criteri 1 e 6.
 - **Verificati solo sul lato piattaforma**: criteri 2, 3, 4 e 5. La ricerca trova un concetto dai sinonimi italiani e inglesi, due concetti confinanti si collegano tra loro e una data superata è segnalata. Resta da provare che un agente segua la skill in una sessione reale.

@@ -2,7 +2,7 @@
 
 Plugin Cartographer che dà una struttura ai concetti studiati, fuori dai progetti: un preset di Map, tre template e una skill per archiviarli.
 
-Stato: prima versione scritta in `plugin/` e provata su una KB temporanea. Non è ancora installata: vedi «Stato» in `docs/spec.md`.
+Stato: versione 0.1.0 installata su server e client. Resta da provare la skill in una sessione reale: vedi «Stato» in `docs/spec.md`.
 
 ## Prima di lavorare
 
