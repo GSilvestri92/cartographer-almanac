@@ -1,38 +1,38 @@
 # cartographer-almanac
 
-Plugin Cartographer che dà una struttura ai concetti studiati, fuori dai progetti: un preset di Map, tre template e una skill per archiviarli.
+A Cartographer plugin that gives structure to studied concepts, outside any project: a Map preset, three templates and a skill that files them.
 
-Stato: versione 0.1.0 installata su server e client. La skill è provata in una sessione reale; resta il criterio 5, sulle pagine scadute: vedi «Stato» in `docs/spec.md`.
+Status: version 0.1.0 is installed on server and client. The skill has been tested in a real session; criterion 5, on expired pages, is left. See "Status" in `docs/spec.md`.
 
-## Prima di lavorare
+## Before you start
 
-- Leggi `docs/spec.md`: requisiti, manifest, vincoli verificati, criteri di accettazione e domande aperte.
-- Decisioni: un ADR per file in `docs/adr/` (`NNNN-slug.md`). Termini del dominio: `GLOSSARY.md` alla radice, solo definizioni. Nascono durante il lavoro, con la skill `grill-with-docs`: non crearli vuoti.
-- Gli ADR sono vincolanti. Se una richiesta ne contraddice uno, segnalalo prima di procedere. Se un ADR e la specifica divergono, vale l'ADR e la specifica va corretta.
-- Per il comportamento di Cartographer consulta la documentazione della versione installata, mai la memoria: `cartographer docs graph_context query="<parole chiave>"`.
+- Read `docs/spec.md`: requirements, manifest, verified constraints, acceptance criteria and open questions.
+- Decisions: one ADR per file in `docs/adr/` (`NNNN-slug.md`). Domain terms: `GLOSSARY.md` at the root, definitions only. Both grow during the work, with the `grill-with-docs` skill: don't create them empty.
+- ADRs are binding. If a request contradicts one, say so before going ahead. If an ADR and the specification disagree, the ADR wins and the specification must be corrected.
+- For Cartographer's behavior, consult the documentation of the installed version, never memory: `cartographer docs graph_context query="<keywords>"`.
 
-## Struttura
+## Structure
 
-- `plugin/`: solo ciò che Cartographer installa, con `cartographer-plugin.yaml` alla sua radice. Ogni file qui dentro entra nel digest e obbliga a riapprovare il plugin.
-- `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`: fuori dal digest. `docs/assets/demo.svg` è la demo animata del README.
-- `.claude/skills/`: skill di terzi, fissate da `skills-lock.json`. Non modificarle a mano.
+- `plugin/`: only what Cartographer installs, with `cartographer-plugin.yaml` at its root. Every file in here is part of the digest, so changing one means approving the plugin again.
+- `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`: outside the digest. `docs/assets/demo.svg` is the README's animated demo.
+- `.claude/skills/`: third-party skills, pinned by `skills-lock.json`. Don't edit them by hand.
 
-## Comandi
+## Commands
 
-```powershell
+```sh
 cartographer plugin validate plugin
 ```
 
-Lanciala dopo ogni modifica a `plugin/`. È offline e non installa nulla.
+Run it after every change in `plugin/`. It works offline and installs nothing.
 
-## Regole
+## Rules
 
-- `main` è protetto: ogni modifica passa da un branch e da una pull request.
-- L'approvazione di un plugin è dell'utente: mai `--yes` né `--approve-plugins` senza una sua richiesta esplicita per quel plugin.
-- Non cambiare la configurazione di Meridian e non riavviarlo senza chiedere.
-- Dichiara nel manifest il minimo dei permessi.
-- Mai chiavi o token nei file o nei `settings`: solo variabili d'ambiente.
-- Fine riga LF: il digest dipende dai byte.
-- `README.md` in inglese, il resto della documentazione in italiano; manifest, codice e skill in inglese.
-- Niente script: il lato server contiene solo dati (`presets/`), il lato client solo la skill.
-- La skill cerca sempre un concept esistente prima di crearne uno.
+- `main` is protected: every change goes through a branch and a pull request.
+- Approving a plugin is up to the user: never use `--yes` or `--approve-plugins` unless the user explicitly asks for it for that plugin.
+- Don't change Meridian's configuration or restart it without asking.
+- Declare the minimum permissions in the manifest.
+- Never put keys or tokens in files or in `settings`: only environment variables.
+- LF line endings: the digest depends on the bytes.
+- Write everything in this repository in English. The exception is what ends up in the user's KB, which is in Italian: the template headings, and the page text and trigger phrases quoted in the skill.
+- No scripts: the server side holds only data (`presets/`), the client side only the skill.
+- The skill always looks for an existing concept before creating one.

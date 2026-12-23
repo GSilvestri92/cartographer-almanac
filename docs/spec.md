@@ -1,8 +1,8 @@
-# Specifica di Almanac
+# Almanac specification
 
-Fonte: [proposta di requisito](https://claude.ai/artifact/9ByRPAXPsr88goqcyyA1bZ#0c2df610-74ea), letta il 2026-12-23. Le parti segnate **Verifica** vengono dal controllo fatto lo stesso giorno sulla documentazione di Cartographer 0.33.0, la versione installata.
+Source: [requirements proposal](https://claude.ai/artifact/9ByRPAXPsr88goqcyyA1bZ#0c2df610-74ea) (in Italian), read on 2026-12-23. Parts marked **Verified** come from a check made the same day against the documentation of Cartographer 0.33.0, the version installed at the time.
 
-Almanac aggiunge alla KB un posto per ciò che studi e una procedura per archiviarlo. Il motore ha già un `type` obbligatorio su ogni pagina, e gli ADR sono già `type: Decision`: manca una convenzione per i concetti generali. L'almanacco nautico raccoglie dati già calcolati, da consultare senza rifare i conti.
+Almanac adds to the KB a place for what you study and a procedure for filing it. The engine already requires a `type` on every page, and ADRs are already `type: Decision`: what is missing is a convention for general concepts. A nautical almanac collects values already worked out, to be looked up without redoing the math.
 
 ## Manifest
 
@@ -20,155 +20,157 @@ components:
     sdk: {presets: 1}
 ```
 
-## Contenuto
+## Contents
 
-| Pezzo | Lato | Percorso in `plugin/` | Cosa contiene |
+Meridian is Cartographer's server, Compass its client.
+
+| Piece | Side | Path in `plugin/` | What it holds |
 |---|---|---|---|
-| Preset `knowledge` | Meridian | `presets/knowledge/preset.yaml` | Il contratto di una Map tematica: tipi, campi obbligatori, valori ammessi e template |
-| Template `concept` | Meridian | `presets/knowledge/templates/concept.md` | Un'idea spiegata |
-| Template `knowledge-reference` | Meridian | `presets/knowledge/templates/knowledge-reference.md` | Dati da consultare, e la panoramica della Map |
-| Template `open-question` | Meridian | `presets/knowledge/templates/open-question.md` | Una domanda aperta |
-| Skill `almanac-capture` | Compass | `skills/almanac-capture/SKILL.md` | La procedura che l'agente segue quando dici «salva questo concetto» |
+| `knowledge` preset | Meridian | `presets/knowledge/preset.yaml` | The contract of a thematic Map: types, required fields, allowed values and templates |
+| `concept` template | Meridian | `presets/knowledge/templates/concept.md` | An explained idea |
+| `knowledge-reference` template | Meridian | `presets/knowledge/templates/knowledge-reference.md` | Data to look up, and the Map's overview |
+| `open-question` template | Meridian | `presets/knowledge/templates/open-question.md` | An open question |
+| `almanac-capture` skill | Compass | `skills/almanac-capture/SKILL.md` | The procedure the agent follows when you say "save this concept" ("salva questo concetto") |
 
-Il preset si applica una volta per ogni Map tematica. L'agente legge `preset_list`, scrive i template con `artifact_write` e chiama `map_create`. Se nella KB esiste già un template con lo stesso nome ma contenuto diverso, si ferma e chiede. Per questo il template delle `Reference` non si chiama `reference`: quel nome è già usato da altre Map.
+The preset is applied once per thematic Map. The agent reads `preset_list`, writes the templates with `artifact_write` and calls `map_create`. If the KB already has a template with the same name but different content, it stops and asks. This is why the template for `Reference` pages is not called `reference`: other Maps already use that name.
 
-## Tipi e campi
+## Types and fields
 
-La Map ammette tre tipi. I primi due sono contenuto, il terzo registra ciò che manca ([ADR 0001](adr/0001-due-tipi-di-contenuto.md)).
+The Map accepts three types. The first two are content, the third records what is missing ([ADR 0001](adr/0001-two-content-types.md)).
 
-| Tipo | Quando si usa | Campi obbligatori | Template |
+| Type | When to use it | Required fields | Template |
 |---|---|---|---|
-| `Concept` | Spiega un'idea: cos'è e perché conta | `status`, `tags`, `provenance`, `review_after`, `aliases` | `concept` |
-| `Reference` | Raccoglie dati da consultare: tabelle, comandi, limiti, formule | `status`, `tags`, `provenance`, `review_after` | `knowledge-reference` |
-| `Contradiction` | Registra una domanda aperta a cui si vuole tornare. I dubbi minori restano nel testo | `contradiction_kind`, `resolution_status`, `involves` | `open-question` |
+| `Concept` | Explains an idea: what it is and why it matters | `status`, `tags`, `provenance`, `review_after`, `aliases` | `concept` |
+| `Reference` | Collects data to look up: tables, commands, limits, formulas | `status`, `tags`, `provenance`, `review_after` | `knowledge-reference` |
+| `Contradiction` | Records an open question someone means to come back to. Minor doubts stay in the text | `contradiction_kind`, `resolution_status`, `involves` | `open-question` |
 
-I campi si dichiarano tipo per tipo e non con `*`, perché una `Contradiction` non usa `status`.
+Fields are declared per type and not with `*`, because a `Contradiction` does not use `status`.
 
-Valori ammessi:
+Allowed values:
 
-- `status`, per `Concept` e `Reference`: `active` (valida), `deprecated` (non più valida, senza sostituto), `superseded` (sostituita da un'altra pagina). Un concetto capito a metà è `active`, con una domanda aperta collegata.
-- `resolution_status`, per `Contradiction`: `open`, `resolved`, `wontfix`.
+- `status`, for `Concept` and `Reference`: `active` (valid), `deprecated` (no longer valid, with no replacement), `superseded` (replaced by another page). A half-understood concept is `active`, with a linked open question.
+- `resolution_status`, for `Contradiction`: `open`, `resolved`, `wontfix`.
 
-`provenance` elenca gli ID delle pagine `Source`. Accetta anche testo libero, per esempio «esperienza diretta su wedding».
+`provenance` lists the IDs of the `Source` pages. It also accepts free text, for example "esperienza diretta su wedding" (first-hand experience on the `wedding` project).
 
-Sezioni dei template:
+Template sections. The headings are in Italian, because they end up on the pages:
 
-| Template | Obbligatorie | Facoltative |
+| Template | Required | Optional |
 |---|---|---|
-| `concept` | In breve, Perché conta | Dove l'ho applicato, Da non confondere con, Domande aperte |
-| `knowledge-reference` | Nessuna: sezioni libere | |
-| `open-question` | Domanda, Cosa manca per rispondere | |
+| `concept` | "In breve" (in short), "Perché conta" (why it matters) | "Dove l'ho applicato" (where I applied it), "Da non confondere con" (not to be confused with), "Domande aperte" (open questions) |
+| `knowledge-reference` | None: free sections | |
+| `open-question` | "Domanda" (question), "Cosa manca per rispondere" (what is missing to answer it) | |
 
-Non c'è una sezione «Fonti», perché ripeterebbe `provenance`. «Domande aperte» contiene solo link alle `Contradiction`.
+There is no section for sources, because it would repeat `provenance`. "Domande aperte" holds only links to `Contradiction` pages.
 
-**Lingua.** Le pagine sono in italiano, con il titolo in inglese quando è il termine d'uso, per esempio «Rate limiting». Cartographer 0.33.0 non dà regole sulla lingua dei contenuti.
+**Language.** Pages are in Italian, with the title in English when that is the usual term, for example "Rate limiting". Cartographer 0.33.0 has no rules about the language of the content.
 
-## Dove va una pagina
+## Where a page goes
 
-Una pagina sta in una Map tematica se resterebbe vera e utile anche senza il progetto in cui è nata; altrimenti sta nella Map del progetto ([ADR 0002](adr/0002-confine-tra-map-tematica-e-di-progetto.md)). Per esempio, «Rate limiting» è tematica, mentre `wedding/decision-locmem-throttle` resta in `wedding` e la richiama.
+A page belongs in a thematic Map if it would still be true and useful without the project it came from; otherwise it belongs in the project's Map ([ADR 0002](adr/0002-thematic-or-project-map.md)). For example, "Rate limiting" is thematic, while `wedding/decision-locmem-throttle` stays in `wedding` and links to it.
 
-- **Due Map adatte**: la pagina sta dove l'utente la cercherebbe per prima, e la panoramica dell'altra la collega. Mai due copie.
-- **Nessuna Map adatta**: la skill propone di crearne una dal preset e aspetta il consenso. Mai una Map «varie».
-- **Pagine di progetto esistenti**: non si migrano. La skill le modifica solo con il consenso dell'utente, anche per aggiungere un link.
+- **Two Maps fit**: the page goes where the user would look first, and the other Map's overview links to it. Never two copies.
+- **No Map fits**: the skill proposes creating one from the preset and waits for consent. Never a "miscellaneous" Map.
+- **Existing project pages**: they are not migrated. The skill edits them only with the user's consent, even just to add a link.
 
-Ogni Map tematica si apre con una **panoramica**: una `Reference` che collega tutti i `Concept` e le `Reference` della Map, con «panoramica della Map» in `provenance` e una scadenza di 12 mesi. Le pagine non la richiamano: una riga uguale in ogni pagina verrebbe segnalata come `repeated_fact`.
+Every thematic Map opens with an **overview**: a `Reference` that links to every `Concept` and `Reference` in the Map, with "panoramica della Map" (Map overview) in `provenance` and a review date 12 months away. Pages do not link back to it with a fixed line: the same line on every page would be reported as `repeated_fact`.
 
-## Procedura della skill
+## The skill's procedure
 
-La skill scrive solo su richiesta dell'utente. Durante altri lavori può proporre in una riga di salvare un concetto riutilizzabile, anche più volte per sessione, purché siano concetti diversi. Non ripropone quelli già accettati o rifiutati.
+The skill writes only when the user asks. During other work it may offer, in one line, to save a reusable concept. It may do so several times in a session, as long as the concepts are different. It does not repeat an offer that was accepted or declined.
 
-1. **Cerca** in tutta la KB il termine italiano, quello inglese, la sigla e i sinonimi, poi legge i candidati ([ADR 0003](adr/0003-sinonimi-nella-pagina.md)).
-2. **Decide** se il concetto è nuovo, con la tabella qui sotto.
-3. **Registra le fonti** con `source_register`, che riconosce i doppioni. Se il journal `sources` manca, lo segnala e chiede: non lo crea da sola.
-4. **Scrive** la pagina dal template, con le parole dell'utente. Nella stessa scrittura aggiunge la voce nell'indice e il link dalla panoramica.
-5. **Collega i progetti** che usano il concetto in «Dove l'ho applicato», e propone il link inverso nelle pagine di progetto.
-6. **Registra le domande aperte** come `Contradiction` di tipo `open_question`, collegate dal concetto.
+1. **Search** the whole KB for the Italian term, the English term, the acronym and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
+2. **Decide** whether the concept is new, using the table below.
+3. **Register the sources** with `source_register`, which recognizes duplicates. If the `sources` journal is missing, the skill says so and asks: it does not create the journal on its own.
+4. **Write** the page from the template, in the user's words. The same write adds the index entry and the link from the overview.
+5. **Link the projects** that use the concept under "Dove l'ho applicato", and propose the reverse link on the project pages.
+6. **Record the open questions** as `Contradiction` pages of kind `open_question`, linked from the concept.
 
-| Cosa trova | Cosa fa |
+| What it finds | What it does |
 |---|---|
-| Stessa definizione, altro nome | Aggiorna la pagina e aggiunge il nome ad `aliases` |
-| Caso particolare («token bucket» rispetto a «rate limiting») | Nuova pagina se ha una definizione propria, altrimenti una sezione `###` in quella esistente |
-| Concetto confinante («throttling» e «rate limiting») | Due pagine, collegate tra loro in «Da non confondere con» |
-| Dubbio | Chiede all'utente e non scrive |
+| Same definition, another name | Updates the page and adds the name to `aliases` |
+| A special case ("token bucket" of "rate limiting") | A new page if it has a definition of its own, otherwise a `###` section in the existing one |
+| A neighboring concept ("throttling" and "rate limiting") | Two pages, linked to each other under "Da non confondere con" |
+| Doubt | Asks the user and writes nothing |
 
-### Scadenza
+### Expiry
 
-La skill propone la data di `review_after`:
+The skill proposes the `review_after` date:
 
-- **24 mesi** per i principi stabili;
-- **12 mesi** di norma;
-- **6 mesi** per ciò che dipende da versioni, prezzi o prodotti.
+- **24 months** for stable principles;
+- **12 months** by default;
+- **6 months** for anything that depends on versions, prices or products.
 
-A data superata la skill usa comunque la pagina, ma avvisa. Ricontrolla le fonti solo se l'utente accetta, e sposta la data solo dopo il controllo.
+Past that date the skill still uses the page, but warns the user. It checks the sources again only if the user agrees, and moves the date only after that check.
 
-**Risparmio di token.** Rileggere un concept già sintetizzato evita di rifare la ricerca, e vale per ogni agente collegato alla KB.
+**Saving tokens.** Rereading a concept that has already been distilled avoids repeating the research, for every agent connected to the KB.
 
-### Confine con `cartographer-kb-ingest`
+### Boundary with `cartographer-kb-ingest`
 
-Le due skill restano separate e nessuna richiama l'altra. `cartographer-kb-ingest` parte da una fonte e ne assorbe il contenuto; `almanac-capture` parte da un concetto e registra le fonti che cita, senza distillarle per intero. Se l'utente chiede di salvare un documento intero, `almanac-capture` lo indirizza a `cartographer-kb-ingest`.
+The two skills stay separate and neither calls the other. `cartographer-kb-ingest` starts from a source and absorbs its content; `almanac-capture` starts from a concept and registers the sources it cites, without distilling them in full. If the user asks to save a whole document, `almanac-capture` points them to `cartographer-kb-ingest`.
 
-## Vincoli di piattaforma
+## Platform constraints
 
-**Verifica** su Cartographer 0.33.0:
+**Verified** on Cartographer 0.33.0:
 
-- Un preset è un dato che un agente applica una volta, con i permessi di chi chiama. Aggiornare il plugin non cambia le Map già create.
-- `presets: 1` basta finché il preset non include dashboard, che richiedono il livello 2.
-- La skill arriva a livello globale su ogni client collegato, non per singolo progetto.
-- Un plugin non può dare a una skill il nome di una già inclusa in Cartographer.
-- Una Map con `concept_types` segnala ogni tipo non elencato, `Contradiction` compreso.
-- Se una Map dichiara dei template, ogni sua pagina deve seguirne uno. Le sezioni non previste dal template sono segnalate, salvo `x-template.open_sections: true`.
-- Una pagina senza link in entrata né in uscita viene rifiutata, e l'indice della Map non conta. La documentazione chiede un link in entrata, ma nella prova del 2026-12-23 ne è bastato uno in uscita. Fa eccezione l'unica pagina di una Map.
-- La stessa riga in più pagine è segnalata come `repeated_fact`.
-- `source_register` scrive in un journal, di default `sources`, e non lo crea.
-- `supersede` è rifiutato finché una pagina valida, panoramica compresa, collega quella da ritirare. Con `deprecated` va tolta a mano anche la voce nell'indice.
-- `supersede` scrive `status: superseded`. `archived` significa «finito e già riversato altrove», non «sbagliato».
-- `review_after` accetta solo `YYYY-MM-DD` o una data RFC 3339. Una data passata è segnalata come `stale_claim`.
-- La ricerca è per parole e legge anche il frontmatter. Alla creazione di una pagina, Cartographer segnala solo i titoli quasi uguali.
+- A preset is data that an agent applies once, with the caller's permissions. Updating the plugin does not change Maps already created.
+- `presets: 1` is enough as long as the preset has no dashboards, which need level 2.
+- The skill is installed globally on every connected client, not per project.
+- A plugin cannot give a skill the name of one bundled with Cartographer.
+- A Map with `concept_types` reports every type that is not listed, `Contradiction` included.
+- If a Map declares templates, every page in it must follow one. Sections the template does not name are reported, unless it sets `x-template.open_sections: true`.
+- A page with no incoming and no outgoing links is refused, and the Map's index does not count. The documentation asks for an incoming link, but in the test of 2026-12-23 an outgoing one was enough. The only page of a Map is exempt.
+- The same line on several pages is reported as `repeated_fact`.
+- `source_register` writes to a journal, `sources` by default, and does not create it.
+- `supersede` is refused while a valid page, the overview included, links to the page being retired. With `deprecated`, the index entry must also be removed by hand.
+- `supersede` writes `status: superseded`. `archived` means "finished and already carried over elsewhere", not "wrong".
+- `review_after` accepts only `YYYY-MM-DD` or an RFC 3339 date. A past date is reported as `stale_claim`.
+- Search matches words and also reads the frontmatter. When a page is created, Cartographer only points out titles that are nearly the same.
 
-## Repository e installazione
+## Repository and installation
 
-Il plugin sta in `plugin/` e non alla radice, perché Cartographer include nel digest anche i file che non riconosce: con il plugin alla radice, ogni modifica alla documentazione obbligherebbe a riapprovarlo. In cambio si installa dalla cartella clonata e non da un URL git, che vuole il manifest alla radice.
+The plugin lives in `plugin/` and not at the root, because Cartographer includes even files it does not recognize in the digest: with the plugin at the root, every documentation change would mean approving it again. The trade-off is that it installs from the cloned folder and not from a git URL, which needs the manifest at the root.
 
-I due lati si installano separatamente:
+The two sides are installed separately:
 
-- **Server** (preset e template): `cartographer plugin vendor plugin --to <plugins_dir>`, poi il digest nella configurazione di Meridian e un riavvio.
-- **Client** (skill), su ogni macchina: `cartographer plugin install <cartella plugin>`, approvazione dell'utente, poi `cartographer sync`.
+- **Server** (preset and templates): `cartographer plugin vendor plugin --to <plugins_dir>`, then the digest in Meridian's configuration and a restart.
+- **Client** (skill), on every computer: `cartographer plugin install <plugin folder>`, the user's approval, then `cartographer sync`.
 
 ```yaml
-plugins_dir: <cartella assoluta>
+plugins_dir: <absolute path>
 plugins:
   almanac:
     digest: <digest>
 ```
 
-Dopo l'installazione, una volta sola per KB:
+After installation, once per KB:
 
-1. Creare il journal `sources`, se manca.
-2. Applicare il preset per creare `data-architecture`, l'unica Map iniziale. `martech` nasce con il suo primo concetto.
-3. Scrivere la panoramica della Map.
+1. Create the `sources` journal, if it is missing.
+2. Apply the preset to create the first thematic Map. In the author's KB this was `data-architecture`; `martech` will be created with its first concept.
+3. Write the Map's overview.
 
-## Criteri di accettazione
+## Acceptance criteria
 
-1. `cartographer plugin validate plugin` passa.
-2. La skill, usata due volte sullo stesso concetto, aggiorna la pagina e non ne crea una seconda.
-3. Lo stesso concetto, salvato prima in italiano e poi in inglese, resta una pagina sola.
-4. Un concetto simile ma distinto produce due pagine collegate tra loro.
-5. Una pagina scaduta provoca un avviso, e la data non cambia senza un controllo delle fonti.
-6. Applicare il preset lascia intatti i template già presenti nella KB.
+1. `cartographer plugin validate plugin` passes.
+2. Used twice on the same concept, the skill updates the page and does not create a second one.
+3. The same concept, saved under its Italian and its English name, stays one page.
+4. A similar but distinct concept produces two pages linked to each other.
+5. An expired page triggers a warning, and the date does not change without checking the sources.
+6. Applying the preset leaves the templates already in the KB untouched.
 
-## Stato
+## Status
 
-La versione 0.1.0 è in `plugin/` ed è installata dal 2026-12-23 sul server e su un client, con Cartographer 0.33.1. Nella KB ci sono il journal `sources` e le Map `data-architecture`, per ora con la sola panoramica, e `infrastruttura`, nata con i primi concetti.
+Version 0.1.0 is in `plugin/` and has been installed since 2026-12-23 on the author's server and one client, with Cartographer 0.33.1. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
 
-Provata lo stesso giorno su un Meridian 0.33.0 temporaneo, chiamando gli strumenti nell'ordine previsto dalla skill:
+Tested the same day on a temporary Meridian 0.33.0, calling the tools in the order the skill prescribes:
 
-- **Superati**: criteri 1 e 6.
+- **Passed**: criteria 1 and 6.
 
-Poi la skill è stata usata in sessioni reali con Claude Code, sulla KB vera:
+The skill was then used in real sessions with Claude Code, on the real KB:
 
-- **Superati**: criteri 2, 3 e 4. «Rate limiting», chiesto di nuovo come «limitazione di frequenza», è rimasto una pagina sola con il nome italiano aggiunto ad `aliases`. «Throttling» ha avuto una pagina propria, collegata alla prima in entrambe le direzioni.
-- **Da provare**: criterio 5 in una sessione reale. Sul lato piattaforma è verificato: una data superata è segnalata. Restano da provare anche gli altri agenti.
+- **Passed**: criteria 2, 3 and 4. "Rate limiting", asked for again as "limitazione di frequenza", stayed one page, with the Italian name added to `aliases`. "Throttling" got its own page, linked to the first in both directions.
+- **To be tested**: criterion 5 in a real session. The platform side is verified: a past date is reported. Other agents are still to be tested too.
 
-## Domande aperte
+## Open questions
 
-Nessuna.
+None.

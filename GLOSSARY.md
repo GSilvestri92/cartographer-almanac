@@ -1,33 +1,33 @@
 # Almanac
 
-Dà una struttura a ciò che si studia, fuori dai progetti, dentro una KB di Cartographer.
+Gives structure to what you study, outside any project, inside a Cartographer KB.
 
 ## Language
 
 **Concept**:
-Un'idea generale spiegata con le parole di chi l'ha studiata: dice cos'è e perché conta, e resta vera senza il progetto in cui è nata.
-_Avoid_: Summary, Note, appunto
+A general idea explained in the words of the person who studied it: it says what the idea is and why it matters, and stays true without the project it came from.
+_Avoid_: Summary, Note
 
 **Reference**:
-Dati da consultare senza rifare i conti: tabelle, comandi, limiti, formule.
-_Avoid_: Summary, scheda
+Data to look up instead of working it out again: tables, commands, limits, formulas.
+_Avoid_: Summary, sheet
 
-**Fonte**:
-Il materiale da cui un **Concept** o una **Reference** prende le sue affermazioni.
-_Avoid_: Riferimento, link
+**Source**:
+The material a **Concept** or a **Reference** takes its claims from.
+_Avoid_: Reference, link
 
-**Domanda aperta**:
-Un dubbio su un **Concept** a cui si vuole davvero tornare. I dubbi minori restano nel testo del **Concept**.
-_Avoid_: TODO, contraddizione
+**Open question**:
+A doubt about a **Concept** that someone really means to come back to. Minor doubts stay in the text of the **Concept**.
+_Avoid_: TODO, contradiction
 
-**Map tematica**:
-Raccoglie **Concept** e **Reference** di un campo di studio, che restano veri e utili anche se ogni progetto sparisse.
-_Avoid_: Map di conoscenza, categoria
+**Thematic Map**:
+Holds the **Concepts** and **References** of one field of study, which stay true and useful even if every project disappeared.
+_Avoid_: Knowledge map, category
 
-**Map di progetto**:
-Raccoglie ciò che vale solo per un progetto, comprese le decisioni che applicano un **Concept**.
-_Avoid_: Map applicativa
+**Project Map**:
+Holds what is true only for one project, including the decisions that apply a **Concept**.
+_Avoid_: Application map
 
-**Panoramica**:
-La **Reference** che apre una **Map tematica** e porta a tutti i suoi **Concept**.
-_Avoid_: Indice, home
+**Overview**:
+The **Reference** that opens a **Thematic Map** and leads to all of its pages.
+_Avoid_: Index, home

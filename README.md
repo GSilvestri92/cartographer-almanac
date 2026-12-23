@@ -119,7 +119,11 @@ cartographer plugin validate plugin
 
 Run it after every change in `plugin/`. It works offline and installs nothing.
 
-📚 The project documentation is in Italian: [specification](docs/spec.md), [decisions](docs/adr/), [glossary](GLOSSARY.md) and [rules for agents](AGENTS.md).
+📚 **Documentation:** [specification](docs/spec.md), [decisions](docs/adr/), [glossary](GLOSSARY.md) and [rules for agents](AGENTS.md).
+
+### 🤝 Contributing
+
+Issues and pull requests are welcome, in English. Read the specification and the decisions first: they explain why things are the way they are. `main` is protected, so work on a branch and open a pull request.
 
 ## 🧭 Related plugins
 
