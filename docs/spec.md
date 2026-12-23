@@ -33,7 +33,7 @@ Meridian is Cartographer's server, Compass its client.
 | `knowledge-reference` template | Meridian | `templates/` of both presets, identical | Data to look up, and the Map's overview |
 | `almanac-capture` skill | Compass | `skills/almanac-capture/SKILL.md` | The procedure the agent follows when you say "save this concept" ("salva questo concetto") |
 
-One of the two presets is applied, once per thematic Map. The agent reads `preset_list`, writes the templates with `artifact_write` and calls `map_create`. If the KB already has a template with the same name but different content, it stops and asks. This is why the template for `Reference` pages is not called `reference`: other Maps already use that name.
+One of the two presets is applied, once per thematic Map. The agent reads `preset_list`, writes the templates with `artifact_write` and calls `map_create`. If the KB already has a template with the same name but different content, it stops and asks. An update of Almanac never causes this, because a released template does not change ([ADR 0005](adr/0005-released-templates-are-frozen.md)). This is why the template for `Reference` pages is not called `reference`: other Maps already use that name.
 
 ## Types and fields
 
@@ -178,7 +178,7 @@ After installation, once per KB:
 
 ## Status
 
-Version 0.2.1 is in `plugin/`: it corrects the skill and leaves the presets as they were in 0.2.0, which added English Maps. Version 0.2.0 has been installed since 2026-12-23 on the author's server and one client, with Cartographer 0.33.1. Moving from 0.1.0 needs no change to a KB made with 0.1.0: its templates are identical to those of `knowledge-it`. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
+Version 0.2.1 is in `plugin/`: it corrects the skill and leaves the presets as they were in 0.2.0, which added English Maps. It is the first tagged release, and has been on the author's server since 2026-12-23, with Cartographer 0.33.1. Moving from 0.1.0 needs no change to a KB made with 0.1.0: its templates are identical to those of `knowledge-it`. The author's KB has the `sources` journal and two thematic Maps: `data-architecture`, which only has its overview so far, and `infrastruttura`, created with the first concepts.
 
 Tested on temporary servers, calling the tools in the order the skill prescribes:
 

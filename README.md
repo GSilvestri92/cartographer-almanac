@@ -62,10 +62,10 @@ flowchart LR
 
 You need Cartographer 0.33.0 or later and access to the configuration of its server, Meridian. Almanac has two sides, and you install both.
 
-**1.** Clone this repository and open its folder:
+**1.** Clone the latest release and open its folder:
 
 ```sh
-git clone https://github.com/GSilvestri92/cartographer-almanac.git
+git clone --branch v0.2.1 https://github.com/GSilvestri92/cartographer-almanac.git
 cd cartographer-almanac
 ```
 
@@ -93,7 +93,7 @@ cartographer sync
 
 **4.** 🗺️ **First map.** Start a new agent session and ask: **"Create a thematic map for data architecture"**, or for the subject you study.
 
-To update, repeat steps 2 and 3: every version has a new digest. Maps created with 0.1.0 are Italian and keep working as they are.
+To update, run `git fetch --tags`, check out the tag of the [new release](https://github.com/GSilvestri92/cartographer-almanac/releases), then repeat steps 2 and 3: every version has a new digest. Your maps and their templates stay as they are. Maps created with 0.1.0 are Italian and keep working as they are.
 
 ## 💬 Ask your agent
 

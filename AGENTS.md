@@ -25,7 +25,9 @@ cartographer plugin validate plugin
 
 Run it after every change in `plugin/`. It works offline and installs nothing.
 
-On every pull request, `.github/workflows/validate.yml` runs it on the oldest supported and the newest tested Cartographer, and checks that the two presets match, that the version is the same in the manifest, the README badge and `docs/spec.md`, and that line endings are LF. When you change the minimum version or test a newer one, update the versions and hashes there.
+On every pull request, `.github/workflows/validate.yml` runs it on the oldest supported and the newest tested Cartographer, and checks that the two presets match, that released templates have not changed, that the version is the same in the manifest, the README and `docs/spec.md`, and that line endings are LF. When you change the minimum version or test a newer one, update the versions and hashes there.
+
+To release, once the pull request with the new version is merged, put the tag `v<version>` on that commit of `main` and publish a GitHub release from it.
 
 ## Rules
 
@@ -38,5 +40,6 @@ On every pull request, `.github/workflows/validate.yml` runs it on the oldest su
 - Write everything in this repository in English. The exceptions are the headings of the Italian templates, and the Italian headings and phrases quoted in the skill.
 - The two presets have the same contract: a change to one goes into the other too. `knowledge-reference.md` is the same file in both.
 - Never rename a template slug or a heading already released: pages in users' KBs depend on them ([ADR 0004](docs/adr/0004-one-language-per-map.md)).
+- Never change a released template: add one with a new slug ([ADR 0005](docs/adr/0005-released-templates-are-frozen.md)).
 - No scripts: the server side holds only data (`presets/`), the client side only the skill.
 - The skill always looks for an existing concept before creating one.
