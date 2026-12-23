@@ -118,7 +118,7 @@ Version 0.2.1 is an early release. The presets, the templates and the sequence o
 cartographer plugin validate plugin
 ```
 
-Run it after every change in `plugin/`. It works offline and installs nothing.
+Run it after every change in `plugin/`. It works offline and installs nothing. Every pull request runs it too, and checks that the two presets match.
 
 📚 **Documentation:** [specification](docs/spec.md), [decisions](docs/adr/), [glossary](GLOSSARY.md) and [rules for agents](AGENTS.md).
 

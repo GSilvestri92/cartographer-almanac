@@ -14,7 +14,7 @@ Status: version 0.2.1 is written and tested on a temporary KB. What is installed
 ## Structure
 
 - `plugin/`: only what Cartographer installs, with `cartographer-plugin.yaml` at its root. Every file in here is part of the digest, so changing one means approving the plugin again.
-- `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`: outside the digest. `docs/assets/demo.svg` is the README's animated demo.
+- `docs/`, `GLOSSARY.md`, `AGENTS.md`, `.claude/`, `.github/`: outside the digest. `docs/assets/demo.svg` is the README's animated demo.
 - `.claude/skills/`: third-party skills, pinned by `skills-lock.json`, with their license in `LICENSE`. Don't edit them by hand.
 
 ## Commands
@@ -24,6 +24,8 @@ cartographer plugin validate plugin
 ```
 
 Run it after every change in `plugin/`. It works offline and installs nothing.
+
+On every pull request, `.github/workflows/validate.yml` runs it on the oldest supported and the newest tested Cartographer, and checks that the two presets match, that the version is the same in the manifest, the README badge and `docs/spec.md`, and that line endings are LF. When you change the minimum version or test a newer one, update the versions and hashes there.
 
 ## Rules
 
