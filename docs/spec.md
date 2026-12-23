@@ -158,12 +158,16 @@ Dopo l'installazione, una volta sola per KB:
 
 ## Stato
 
-La versione 0.1.0 è in `plugin/` ed è installata dal 2026-12-23 sul server e su un client, con Cartographer 0.33.1. Nella KB ci sono il journal `sources` e la Map `data-architecture`, per ora con la sola panoramica.
+La versione 0.1.0 è in `plugin/` ed è installata dal 2026-12-23 sul server e su un client, con Cartographer 0.33.1. Nella KB ci sono il journal `sources` e le Map `data-architecture`, per ora con la sola panoramica, e `infrastruttura`, nata con i primi concetti.
 
 Provata lo stesso giorno su un Meridian 0.33.0 temporaneo, chiamando gli strumenti nell'ordine previsto dalla skill:
 
 - **Superati**: criteri 1 e 6.
-- **Verificati solo sul lato piattaforma**: criteri 2, 3, 4 e 5. La ricerca trova un concetto dai sinonimi italiani e inglesi, due concetti confinanti si collegano tra loro e una data superata è segnalata. Resta da provare che un agente segua la skill in una sessione reale.
+
+Poi la skill è stata usata in sessioni reali con Claude Code, sulla KB vera:
+
+- **Superati**: criteri 2, 3 e 4. «Rate limiting», chiesto di nuovo come «limitazione di frequenza», è rimasto una pagina sola con il nome italiano aggiunto ad `aliases`. «Throttling» ha avuto una pagina propria, collegata alla prima in entrambe le direzioni.
+- **Da provare**: criterio 5 in una sessione reale. Sul lato piattaforma è verificato: una data superata è segnalata. Restano da provare anche gli altri agenti.
 
 ## Domande aperte
 
