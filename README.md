@@ -6,7 +6,7 @@
 
 A [Cartographer](https://github.com/BeppeTemp/cartographer) plugin that gives the concepts you study<br>a place in your knowledge base, outside any single project.
 
-![Version 0.2.1](https://img.shields.io/badge/version-0.2.1-1f3a5f)
+![Version 0.2.2](https://img.shields.io/badge/version-0.2.2-1f3a5f)
 ![Cartographer 0.33.0 or later](https://img.shields.io/badge/cartographer-%E2%89%A5%200.33.0-c2760c)
 ![Permissions: none](https://img.shields.io/badge/permissions-none-15803d)
 [![MIT license](https://img.shields.io/badge/license-MIT-666666)](LICENSE)
@@ -65,7 +65,7 @@ You need Cartographer 0.33.0 or later and access to the configuration of its ser
 **1.** Clone the latest release and open its folder:
 
 ```sh
-git clone --branch v0.2.1 https://github.com/GSilvestri92/cartographer-almanac.git
+git clone --branch v0.2.2 https://github.com/GSilvestri92/cartographer-almanac.git
 cd cartographer-almanac
 ```
 
