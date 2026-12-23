@@ -1,8 +1,8 @@
 # cartographer-almanac
 
-A Cartographer plugin that gives structure to studied concepts, outside any project: a Map preset, three templates and a skill that files them.
+A Cartographer plugin that gives structure to studied concepts, outside any project: Map presets in English and Italian, their templates and a skill that files them.
 
-Status: version 0.1.0 is installed on server and client. The skill has been tested in a real session; criterion 5, on expired pages, is left. See "Status" in `docs/spec.md`.
+Status: version 0.2.0 is written and tested on a temporary KB. What is installed and what is left to test: "Status" in `docs/spec.md`.
 
 ## Before you start
 
@@ -33,6 +33,8 @@ Run it after every change in `plugin/`. It works offline and installs nothing.
 - Declare the minimum permissions in the manifest.
 - Never put keys or tokens in files or in `settings`: only environment variables.
 - LF line endings: the digest depends on the bytes.
-- Write everything in this repository in English. The exception is what ends up in the user's KB, which is in Italian: the template headings, and the page text and trigger phrases quoted in the skill.
+- Write everything in this repository in English. The exceptions are the headings of the Italian templates, and the Italian headings and phrases quoted in the skill.
+- The two presets have the same contract: a change to one goes into the other too. `knowledge-reference.md` is the same file in both.
+- Never rename a template slug or a heading already released: pages in users' KBs depend on them ([ADR 0004](docs/adr/0004-one-language-per-map.md)).
 - No scripts: the server side holds only data (`presets/`), the client side only the skill.
 - The skill always looks for an existing concept before creating one.

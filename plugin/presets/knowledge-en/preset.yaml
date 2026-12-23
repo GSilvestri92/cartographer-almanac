@@ -1,4 +1,4 @@
-description: A thematic map for studied concepts, reference data and open questions.
+description: A thematic map for studied concepts, reference data and open questions, with English headings.
 kind: map
 title: Knowledge
 concept_types: [Concept, Reference, Contradiction]
@@ -13,5 +13,5 @@ field_values:
     status: [active, deprecated, superseded]
   Contradiction:
     resolution_status: [open, resolved, wontfix]
-templates: [concept, knowledge-reference, open-question]
-default_template: concept
+templates: [concept-en, knowledge-reference, open-question-en]
+default_template: concept-en
