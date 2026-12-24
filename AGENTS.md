@@ -19,6 +19,7 @@ bash tests/check.sh
 ## Rules
 
 - `main` is protected: work on a branch and open a pull request.
+- Pull requests: the admin always bypasses the required approval (`gh pr merge <number> --squash --admin`), unless the user explicitly says otherwise: there are no other contributors. This covers the approval only: the checks must pass first. The branch is deleted after the merge.
 - Never approve a plugin for the user: no `--yes` or `--approve-plugins` unless they ask for it for that plugin.
 - Ask before changing Meridian's configuration or restarting it.
 - Never change a released template, and never rename its slug or headings.
