@@ -1,7 +1,7 @@
 ---
 name: almanac-capture
 description: File a studied concept in a Cartographer KB, updating its page if one already exists under another name or language. Use when the user asks, in any language, to save, file or update a concept or reference data ("save this concept", "salva questo concetto"), or to create a thematic map for what they study. To absorb a whole document use cartographer-kb-ingest.
-version: "0.2.2"
+version: "0.2.3"
 ---
 # Almanac capture
 
@@ -98,6 +98,11 @@ Call `source_register` for each source the page relies on, with `ingest_status: 
 returns `duplicate: true`, use the ID it returns. If that source is still `pending`, leave it so and tell
 the user: it may be waiting for a full ingest. Put the source IDs in `provenance`.
 
+Also link each source once in the text, next to a claim it supports:
+`[[<source id>|<short label in the map's language>]]`. The graph is built from links in the text and
+ignores `provenance`, so a source cited only there is an isolated node. Do not add a sources section or a list of
+links: put the link in the sentence. If no claim rests on a source, leave it out of the page.
+
 If there is no source, `provenance` takes plain text, such as `first-hand experience on
 project X`. Never invent a source.
 
@@ -116,7 +121,7 @@ Fields:
 - `tags`: a list. Reuse the KB's existing tags.
 - `aliases` (Concept only): all the other names from step 2, acronym included with its long form. An empty
   list is refused: if the concept has no other name, repeat its title. Never invent a synonym.
-- `provenance`: a list, from step 5.
+- `provenance`: a list, from step 5. Each source ID in it is also linked in the text.
 - `review_after`: `YYYY-MM-DD`, counted from today. 24 months for a stable principle, 12 by default,
   6 for anything that depends on versions, prices or products. Tell the user the date you chose.
 
@@ -141,7 +146,8 @@ Put everything in **one** `concept_batch`, because a page with no links is refus
 - a `write` for each open question, also with `index_entry: true`;
 - a `patch` of each neighbouring concept.
 
-To update an existing page, use `concept_patch` and change only what is new. If the new content
+To update an existing page, use `concept_patch` and change only what is new. If the
+page has sources in `provenance` that its text does not link, add those links too. If the new content
 contradicts the page, show both versions to the user instead of overwriting.
 
 To retire a page, only when the user agrees it is no longer valid, first remove or retarget the links
