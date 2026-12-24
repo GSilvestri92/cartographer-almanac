@@ -9,7 +9,7 @@ Almanac adds to the KB a place for what you study and a procedure for filing it.
 ```yaml
 schema: 2
 name: almanac
-version: 0.2.2
+version: 0.2.3
 display_name: Almanac
 description: Map presets for studied concepts, in English or Italian, and a skill that files them.
 cartographer: ">=0.33.0"
@@ -66,7 +66,7 @@ Template sections:
 | `open-question` | Domanda, Cosa manca per rispondere | |
 | `knowledge-reference` | None: free sections | |
 
-There is no section for sources, because it would repeat `provenance`. "Open questions" holds only links to `Contradiction` pages.
+There is no section for sources, because it would repeat `provenance`. Each source is instead linked once in the text, next to a claim it supports: that shows which source backs what, and connects the source in the graph, which ignores `provenance`. "Open questions" holds only links to `Contradiction` pages.
 
 ### Language
 
@@ -95,7 +95,7 @@ It never writes credentials to the KB, URLs with tokens included, because every 
 
 1. **Search** the whole KB for the term in the user's language, in the Map's language and in English, the acronym with its long form and the synonyms, then read the candidates ([ADR 0003](adr/0003-synonyms-on-the-page.md)).
 2. **Decide** whether the concept is new, using the table below.
-3. **Register the sources** with `source_register`, which recognizes duplicates. A source already there as `pending` stays so, because it may be waiting for a full ingest, and the skill tells the user. If the `sources` journal is missing, the skill says so and asks: it does not create the journal on its own.
+3. **Register the sources** with `source_register`, which recognizes duplicates. A source already there as `pending` stays so, because it may be waiting for a full ingest, and the skill tells the user. If the `sources` journal is missing, the skill says so and asks: it does not create the journal on its own. The IDs go in `provenance`, and each source is also linked in the text.
 4. **Write** the page from the template, in the user's words. The same write adds the index entry and the link from the overview.
 5. **Link the projects** that use the concept under "Where I applied it", and propose the reverse link on the project pages.
 6. **Record the open questions** as `Contradiction` pages of kind `open_question`, linked from the concept. When one is answered or dropped, the answer goes in the concept, the question becomes `resolved` or `wontfix` and links to the concept, and the concept drops its link.
@@ -137,6 +137,7 @@ The two skills stay separate and neither calls the other. `cartographer-kb-inges
 - If a Map declares templates, every page in it must follow one. Sections the template does not name are reported, unless it sets `x-template.open_sections: true`.
 - A page with no incoming and no outgoing links is refused, and the Map's index does not count. The documentation asks for an incoming link, but in a test an outgoing one was enough. The only page of a Map is exempt.
 - The same line on several pages is reported as `repeated_fact`.
+- The graph is built only from links in the text. A `Source` cited only in `provenance` has no neighbors, and lint does not report it. Tested on 0.33.1.
 - `source_register` writes to a journal, `sources` by default, and does not create it.
 - A section alias is not kept: on write, the server renames the heading to the main one. Tested on 0.33.1.
 - `supersede` is refused while a valid page, the overview included, links to the page being retired. With `deprecated`, the index entry must also be removed by hand.
@@ -177,6 +178,7 @@ After installation, once per KB:
 5. An expired page triggers a warning, and the date does not change without checking the sources.
 6. Applying a preset leaves the templates already in the KB untouched.
 7. Every page follows its Map's language, whatever language the user asks in.
+8. Every source in a page's `provenance` is also linked in its text, and is a neighbor of the page in the graph.
 
 ## Status
 
@@ -184,10 +186,11 @@ The last version that passed each criterion. The skill's behavior was tried with
 
 | Criterion | Passed by | On Cartographer |
 |---|---|---|
-| 1 | 0.2.2 | 0.33.1 |
+| 1 | 0.2.3 | 0.33.1 |
 | 2, 3, 4 | 0.1.0 | Not recorded |
 | 5 | To be tested. The platform does report a past date | |
 | 6 | 0.2.0 | 0.33.1 |
 | 7 | To be tested. An Italian Map does refuse an English template | |
+| 8 | To be tested with the skill. Links added by hand to an existing Map do connect the sources | |
 
 Also to be tested: the skill since 0.2.0 in a real session, and other agents.

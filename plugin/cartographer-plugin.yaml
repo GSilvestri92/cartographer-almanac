@@ -1,6 +1,6 @@
 schema: 2
 name: almanac
-version: 0.2.2
+version: 0.2.3
 display_name: Almanac
 description: Map presets for studied concepts, in English or Italian, and a skill that files them.
 cartographer: ">=0.33.0"
